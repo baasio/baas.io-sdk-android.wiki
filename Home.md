@@ -76,11 +76,11 @@ baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필�
 		@Override
     	public void onCreate() {
 			...
-			Baas.io().init(							//baas.io 초기화
+			Baas.io().init(						//baas.io 초기화
 					this	
-					, BaasioConfig.BAASIO_URL		//baas.io의 api서버 주소 
-					, BaasioConfig.BAASIO_ID		//baas.io에 가입한 id
-					, BaasioConfig.APPLICATION_ID	//baas.io에 생성한 애플리케이션 id
+					, "https://api.baas.io"		//baas.io의 api서버 주소 
+					, "baasioid"				//baas.io에 가입한 id
+					, "applicationid"			//baas.io에 생성한 애플리케이션 id
 				);
 			...
 		}

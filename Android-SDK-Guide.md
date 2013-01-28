@@ -14,8 +14,7 @@
 - 처음 개발하실 때에는 [다운로드 페이지](https://baas.io/docs/ko/android/download.thml)에서 Android용 baas.io Startup Project를 다운받아 사용하실 것을 권장합니다.
 
 <br>
-***
-<br>
+
 ## <b>SDK API 구조</b> ##
 
 Android 앱을 개발할 때, 서버 통신이 필요한 경우 UI Thread에서 처리하지 않고 비동기식으로 처리하는 것을 권장하고 있습니다.
@@ -46,9 +45,9 @@ baas.io Android SDK는 아래와 같이 동기식(Sync), 비동기식(Async) 두
 			}
 		});
 
+
 <br>
-***
-<br>
+
 ## <b>기본 설정</b> ##
 baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필요합니다.
 
@@ -230,9 +229,9 @@ baas.io를 초기화 해주기 위해 Application 클래스를 상속받은 클�
         <service android:name=".gcm.GCMIntentService" />
 	</application>
 
+
 <br>
-***
-<br>
+
 ## <b>회원 관리 서비스</b> ##
 
 생성하신 애플리케이션에서 회원 관리를 가입/로그인/탈퇴를 통하여 할 수 있습니다. 이런 기능은 BaasioUser 클래스가 담당하고 있습니다.
@@ -406,9 +405,9 @@ AccessToken이 만료된 상태에서 API를 호출하면, BaasioException이 �
 
 인증에 대한 자세한 내용은 개발가이드의 [인증 시스템](https://stage.baas.io/docs/ko/devguide/authentication.html)를 참고하시기 바랍니다.
 
+
 <br>
-***
-<br>
+
 
 ## <b>데이터 서비스</b> ##
 
@@ -699,9 +698,9 @@ Entity간에는 관계가 있을 수 있습니다. 예를 들어, A라는 게시
                 }
             });
 
+
 <br>
-***
-<br>
+
 
 ## <b>데이터 질의(Query)하기</b> ##
 
@@ -855,9 +854,9 @@ Group에 속한 User를 검색할 수 있습니다. BaasioGroup 객체는 Group 
 				});
 	}
 
+
 <br>
-***
-<br>
+
 
 ## <b>파일 서비스</b> ##
 
@@ -1054,9 +1053,9 @@ BaasioFile을 이용하여 파일을 업로드하거나 다운로드 할 수 있
 				}
 			});
 
+
 <br>
-***
-<br>
+
 
 ## <b>Push 서비스</b> ##
 
@@ -1257,9 +1256,9 @@ BaasioMessage의 setMessage를 이용하여 iOS APNS 전송 규격을 맞춰 줍
                 }
             });
 
+
 <br>
-***
-<br>
+
 
 ## <b>고객센터 서비스</b> ##
 

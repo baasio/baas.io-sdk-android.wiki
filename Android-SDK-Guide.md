@@ -13,7 +13,9 @@
 - Text file encoding 방법이 UTF-8 기준으로 개발되어 있습니다. 사용하시는 개발툴의 Text file encoding 설정이 UTF-8로 되어 있는지 확인합니다.
 - 처음 개발하실 때에는 [다운로드 페이지](https://baas.io/docs/ko/android/download.thml)에서 Android용 baas.io Startup Project를 다운받아 사용하실 것을 권장합니다.
 
+<br>
 ***
+<br>
 ## <b>SDK API 구조</b> ##
 
 Android 앱을 개발할 때, 서버 통신이 필요한 경우 UI Thread에서 처리하지 않고 비동기식으로 처리하는 것을 권장하고 있습니다.
@@ -44,8 +46,9 @@ baas.io Android SDK는 아래와 같이 동기식(Sync), 비동기식(Async) 두
 			}
 		});
 
-
+<br>
 ***
+<br>
 ## <b>기본 설정</b> ##
 baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필요합니다.
 
@@ -227,9 +230,9 @@ baas.io를 초기화 해주기 위해 Application 클래스를 상속받은 클�
         <service android:name=".gcm.GCMIntentService" />
 	</application>
 
-
+<br>
 ***
-
+<br>
 ## <b>회원 관리 서비스</b> ##
 
 생성하신 애플리케이션에서 회원 관리를 가입/로그인/탈퇴를 통하여 할 수 있습니다. 이런 기능은 BaasioUser 클래스가 담당하고 있습니다.
@@ -403,8 +406,10 @@ AccessToken이 만료된 상태에서 API를 호출하면, BaasioException이 �
 
 인증에 대한 자세한 내용은 개발가이드의 [인증 시스템](https://stage.baas.io/docs/ko/devguide/authentication.html)를 참고하시기 바랍니다.
 
-
+<br>
 ***
+<br>
+
 ## <b>데이터 서비스</b> ##
 
 baas.io는 데이터를 저장하고 조회하는 기능을 제공합니다. 커스텀 Entity를 생성하기 위해서는 BaasioEntity 클래스를 이용합니다.
@@ -694,7 +699,10 @@ Entity간에는 관계가 있을 수 있습니다. 예를 들어, A라는 게시
                 }
             });
 
+<br>
 ***
+<br>
+
 ## <b>데이터 질의(Query)하기</b> ##
 
 baas.io로 저장된 Entity를 질의하여 검색할 수 있습니다. BaasioQuery를 통하여 모든 Collection의 Entity를 검색할 수 있습니다. 
@@ -846,7 +854,11 @@ Group에 속한 User를 검색할 수 있습니다. BaasioGroup 객체는 Group 
 					}
 				});
 	}
+
+<br>
 ***
+<br>
+
 ## <b>파일 서비스</b> ##
 
 baas.io의 파일 서비스는 BaasioFile 클래스로 이용하실 수 있습니다.
@@ -1041,7 +1053,11 @@ BaasioFile을 이용하여 파일을 업로드하거나 다운로드 할 수 있
 					// 실패
 				}
 			});
+
+<br>
 ***
+<br>
+
 ## <b>Push 서비스</b> ##
 
 baas.io의 Push 서비스를 이용하기 위해서는 setGcmEnabled()를 이용하여 활성화를 시켜야 이용하실 수 있습니다. 
@@ -1241,7 +1257,10 @@ BaasioMessage의 setMessage를 이용하여 iOS APNS 전송 규격을 맞춰 줍
                 }
             });
 
+<br>
 ***
+<br>
+
 ## <b>고객센터 서비스</b> ##
 
 BaasioHelp 클래스를 이용하여 baas.io 고객센터 서비스를 구현할 수 있습니다. 고객센터의 대한 자세한 내용은 [고객센터 가이드](https://baas.io/docs/ko/devguide/helpcenter.html)를 참고하기 바랍니다.

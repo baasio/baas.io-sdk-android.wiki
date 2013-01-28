@@ -9,7 +9,7 @@
 - baas.io에 가입이 필요합니다. [baas.io 가입 페이지](https://baas.io/signUp.html)에서 가입하실 수 있습니다.
 - Android ADT 및 SDK를 항상 최신으로 유지하는 것을 권장합니다. 개발틀로 Eclipse를 이용하시는 분들은 [Installing the Eclipse Plugin 페이지](http://developer.android.com/sdk/installing/installing-adt.html)를 확인하시기 바랍니다.
 - Text file encoding 방법이 UTF-8 기준으로 개발되어 있습니다. 사용하시는 개발툴의 Text file encoding 설정이 UTF-8로 되어 있는지 확인합니다.
-- 처음 개발하실 때에는 [다운로드 페이지](https://baas.io/docs/ko/android/download.thml)에서 Android용 baas.io Startup Project를 다운받아 사용하실 것을 권장합니다.
+- 처음 개발하실 때에는 [다운로드 페이지](https://baas.io/docs/ko/android/download.html)에서 Android용 baas.io Startup Project를 다운받아 사용하실 것을 권장합니다.
 
 <br>
 
@@ -277,7 +277,7 @@ Facebook으로 가입을 하기 위해서는 먼저 Facebook의 Access token이 
 
 Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http://developers.facebook.com/android/)를 참고하시기 바랍니다. 
 
-[다운로드 페이지](https://baas.io/docs/ko/android/download.thml)에 있는 Sample Project를 참고하셔 좋습니다.
+[다운로드 페이지](https://baas.io/docs/ko/android/download.html)에 있는 Sample Project를 참고하셔 좋습니다.
 
 	BaasioUser.signUpViaFacebookInBackground(
 				mContext
@@ -1061,7 +1061,7 @@ baas.io의 Push 서비스를 이용하기 위해서는 setGcmEnabled()를 이용
 
 다만, Push를 이용하기 위해서는 GCM관련 모듈을 추가 구현해야합니다. Startup Project에는 기본적인 GCM(Google Cloud Messaging)관련 모듈이 최적화되어 적용되어 있으니, Startup Project를 이용하여 개발하실 것을 권장합니다.
 
-Startup Project는 [다운로드 페이지](https://baas.io/docs/ko/android/download.thml)에서 받으실 수 있습니다.
+Startup Project는 [다운로드 페이지](https://baas.io/docs/ko/android/download.html)에서 받으실 수 있습니다.
 
 또한, 추가 구현해야할 GCM 관련 모듈은 [Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 참고하시기 바랍니다. 
 
@@ -1264,7 +1264,7 @@ BaasioHelp 클래스를 이용하여 baas.io 고객센터 서비스를 구현할
 
 baas.io Android SDK에서는 모바일에서 고객센터를 쉽게 구현하실 수 있도록 고객센터 UI 라이브러리를 오픈소스 라이브러리 형태로 제공해드리고 있습니다. 이 UI 라이브러리를 이용하시면 간단히 구현하실 수 있습니다. 
 
-고객센터 UI 라이브러리는 [다운로드 페이지](https://baas.io/docs/ko/android/download.thml)에서 다운로드 받으실 수 있습니다.
+고객센터 UI 라이브러리는 [다운로드 페이지](https://baas.io/docs/ko/android/download.html)에서 다운로드 받으실 수 있습니다.
 
 **BaasioHelp**
 

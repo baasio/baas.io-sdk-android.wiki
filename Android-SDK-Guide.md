@@ -373,7 +373,7 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
 
 ***탈퇴***
 
-탈퇴를 하면 애플리케이션에서 해당 회원이 삭제됩니다. 또한, 자동으로 로그아웃 됩니다.
+탈퇴를 하면 애플리케이션에서 해당 회원이 삭제됩니다.
 
 	BaasioUser user = Baas.io().getSignedInUser();
 	user.unsubscribeInBackground(
@@ -387,7 +387,8 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
             @Override
             public void onResponse(BaasioUser response) {
                 if (response != null) {
-                    //성공
+                    //성공 - signOut()을 호출하여 계정정보를 삭제합니다.
+					Baas.io().getSignedInUser().signOut();
                 }
             }
         });

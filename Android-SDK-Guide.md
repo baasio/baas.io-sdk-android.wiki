@@ -277,7 +277,7 @@ Facebook으로 가입을 하기 위해서는 먼저 Facebook의 Access token이 
 
 Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http://developers.facebook.com/android/)를 참고하시기 바랍니다. 
 
-[다운로드 페이지](https://baas.io/docs/ko/android/download.html)에 있는 Sample Project를 참고하셔 좋습니다.
+[다운로드 페이지](https://baas.io/docs/ko/android/download.html)에 있는 Sample Project를 참고하셔도 좋습니다.
 
 	BaasioUser.signUpViaFacebookInBackground(
 				mContext

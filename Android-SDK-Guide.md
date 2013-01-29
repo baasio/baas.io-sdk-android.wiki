@@ -7,7 +7,7 @@
 ## <b>※ 개발하기 전에 다시 한번 체크하기</b> ##
 
 - baas.io에 가입이 필요합니다. [baas.io 가입 페이지](https://baas.io/signUp.html)에서 가입하실 수 있습니다.
-- Android ADT 및 SDK를 항상 최신으로 유지하는 것을 권장합니다. 개발틀로 Eclipse를 이용하시는 분들은 [Installing the Eclipse Plugin 페이지](http://developer.android.com/sdk/installing/installing-adt.html)를 확인하시기 바랍니다.
+- Android ADT 및 SDK를 항상 최신으로 유지하는 것을 권장합니다. 개발툴로 Eclipse를 이용하시는 분들은 [Installing the Eclipse Plugin 페이지](http://developer.android.com/sdk/installing/installing-adt.html)를 확인하시기 바랍니다.
 - Text file encoding 방법이 UTF-8 기준으로 개발되어 있습니다. 사용하시는 개발툴의 Text file encoding 설정이 UTF-8로 되어 있는지 확인합니다.
 - 처음 개발하실 때에는 [다운로드 페이지](https://baas.io/docs/ko/android/download.html)에서 Android용 baas.io Startup Project를 다운받아 사용하실 것을 권장합니다.
 

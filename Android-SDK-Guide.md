@@ -1281,7 +1281,28 @@ baas.io Android SDK에서는 모바일에서 고객센터를 쉽게 구현하실
 	            }
 	
 	            @Override
-	            @TargetApi(Build.VERSION_CODES.ICE_CREAM_SANDWICH)
+	            public void onResponse(List<FaqCategory> response) {
+	
+	                if (response != null) {
+	                    // 성공
+	                }
+	            }
+	        });
+
+***도움말(FAQ) 검색***
+
+특정 키워드로 도움말을 검색할 수 있습니다.
+
+	BaasioHelp.searchHelpsInBackground(
+		keyword		// 찾으려는 키워드
+		, new BaasioCallback<List<FaqCategory>>() {
+
+           		@Override
+	            public void onException(BaasioException e) {
+	                // 실패
+	            }
+	
+	            @Override
 	            public void onResponse(List<FaqCategory> response) {
 	
 	                if (response != null) {

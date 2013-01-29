@@ -388,7 +388,7 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
             public void onResponse(BaasioUser response) {
                 if (response != null) {
                     //성공 - signOut()을 호출하여 계정정보를 삭제합니다.
-					Baas.io().getSignedInUser().signOut(context);
+					BaasioUser.signOut(context);
                 }
             }
         });

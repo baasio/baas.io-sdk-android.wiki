@@ -585,7 +585,28 @@ Entity간에는 관계가 있을 수 있습니다. 예를 들어, A라는 게시
 
 ***관계 연결 해제하기***
 
-연결된 관계를 해제합니다.
+연결된 관계를 해제합니다. 
+
+	BaasioBaseEntity.disconnectInBackground(
+			mPost.getType()
+			, mPost.getUniqueKey()
+			, "write_comment"
+			, comment.getType()
+			, comment.getUniqueKey()
+			, new BaasioCallback<BaasioBaseEntity>() {
+
+                    @Override
+                    public void onResponse(BaasioBaseEntity response) {
+                        // 성공
+                    }
+
+                    @Override
+                    public void onException(BaasioException e) {
+                        // 실패
+                    }
+                });
+
+참고로, 현재(v0.8.0) 아래와 같은 method는 지원하지 않습니다. 곧 지원예정입니다.
 
 	mPost.disconnectInBackground(		// 본글 Entity와 댓글 Entity의 연결 해제
 			"write_comment"			// 댓글 Entity

@@ -387,8 +387,7 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
             @Override
             public void onResponse(BaasioUser response) {
                 if (response != null) {
-                    //성공 - signOut()을 호출하여 계정정보를 삭제합니다.
-					BaasioUser.signOut(context);
+                    //성공 - 로그인되어 있는 사용자와 같은 사용자일 경우, 내부에서 로그아웃 처리됨.(v0.8.1 부터 지원)
                 }
             }
         });
@@ -462,6 +461,7 @@ Entity를 얻어옵니다.
                     }
                 }
             });
+
 
 ***Entity 수정(update)***
 
@@ -584,28 +584,7 @@ Entity간에는 관계가 있을 수 있습니다. 예를 들어, A라는 게시
 
 ***관계 연결 해제하기***
 
-연결된 관계를 해제합니다. 
-
-	BaasioBaseEntity.disconnectInBackground(
-			mPost.getType()
-			, mPost.getUniqueKey()
-			, "write_comment"
-			, comment.getType()
-			, comment.getUniqueKey()
-			, new BaasioCallback<BaasioBaseEntity>() {
-
-                    @Override
-                    public void onResponse(BaasioBaseEntity response) {
-                        // 성공
-                    }
-
-                    @Override
-                    public void onException(BaasioException e) {
-                        // 실패
-                    }
-                });
-
-참고로, 현재(v0.8.0) 아래와 같은 method는 지원하지 않습니다. 곧 지원예정입니다.
+연결된 관계를 해제합니다.(v0.8.1 부터 지원)
 
 	mPost.disconnectInBackground(		// 본글 Entity와 댓글 Entity의 연결 해제
 			"write_comment"			// 댓글 Entity
@@ -958,6 +937,7 @@ BaasioFile을 이용하여 파일을 업로드하거나 다운로드 할 수 있
 파일은 업로드하지 않고 정보만 저장합니다.
 
 	BaasioFile uploadFile = new BaasioFile();
+	uploadFile.setFilename("Test.txt");		// 파일을 업로드하지 않더라도 Filename은 필수로 넣어줘야함(v0.8.1)
     uploadFile.setProperty("memo", "안녕하세요. baas.io입니다.");
     uploadFile.setProperty("integer", 1);
 	uploadFile.setProperty("long", Long.valueOf("1"));
@@ -1006,6 +986,7 @@ BaasioFile을 이용하여 파일을 업로드하거나 다운로드 할 수 있
 
 	BaasioFile uploadFile = new BaasioFile();
     uploadFile.setUuid(uuid);					// 수정하려는 File entity의 uuid
+	uploadFile.setFilename("Test.txt");		// 파일을 업로드하지 않더라도 Filename은 필수로 넣어줘야함(v0.8.1)
 	uploadFile.setProperty("memo","수정합니다.");	// 수정하려는 정보
 
 	uploadFile.updateInBackground(

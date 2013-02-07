@@ -11,4 +11,8 @@ baas.io에서 제공되는 Android SDK는 REST API에 익숙하지 않은 Androi
 본 페이지는 baas.io Android SDK를 Import하여 새로운 앱을 개발하기 위한 가이드인 Getting Started와 기능별로 SDK의 사용법을 가이드하는 SDK Guide로 구성되어 있습니다.
 
 - [Getting Started](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started)
+	- baas.io SDK를 이용하여 앱을 생성하는 것을 따라 할 수 있도록 단계별로 설명하고 있습니다. 
 - [SDK Guide](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide)
+	- baas.io SDK의 구조와 사용법을 기능별로 설명하고 있습니다.
+- [Facebook Login](https://github.com/baasio/baas.io-sdk-android/wiki/Facebook)
+	- Facebook 로그인을 통해 baas.io에 가입/로그인하는 방법을 설명하고 있습니다.

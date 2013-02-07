@@ -98,7 +98,7 @@ baas.io는 Facebook으로 로그인/가입하는 기능을 제공하고 있습�
 			...
 
 		    <!-- Facebook app_id -->
-		    <string name="app_id">510355658975579</string>
+		    <string name="app_id">497906953566757</string>
 
 			...
 

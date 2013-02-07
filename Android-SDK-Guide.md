@@ -448,8 +448,7 @@ Entity를 얻어옵니다.
 	BaasioEntity entity = new BaasioEntity("friend");	// "friend" entity
 	entity.setUuid(uuid);								// Entity의 uuid
 	entity.getInBackground(
-			BaasioEntity.class							// 결과로 받을 class type
-			, new BaasioCallback<BaasioEntity>() {
+			new BaasioCallback<BaasioEntity>() {
 
                 @Override
                 public void onException(BaasioException e) {

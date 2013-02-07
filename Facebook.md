@@ -34,7 +34,7 @@ baas.io는 Facebook으로 로그인/가입하는 기능을 제공하고 있습�
 
 - 실행시키면 비밀번호를 묻는데, 'android'라고 입력하면 30글자로 된 Hash 값이 결과로 나옵니다. 
 
-![<Hash Key>](images/facebook_HashKey.png)
+![<Hash Key>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/facebook_HashKey.png)
 
 - 이 값은 앱 생성을 위해 사용되니 잘 적어놓습니다.
 
@@ -63,7 +63,7 @@ baas.io는 Facebook으로 로그인/가입하는 기능을 제공하고 있습�
 
 - [App Dashboard](http://developers.facebook.com/apps) 페이지로 이동하여, '새 앱 만들기(Create New App)'를 선택합니다.
 
-![<새 앱 만들기>](images/facebook_createNewApp.png)
+![<새 앱 만들기>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/facebook_createNewApp.png)
 
 - 나타나는 '새 앱 만들기(Create New App)'창에 원하는 이름을 입력해줍니다.
 
@@ -75,7 +75,7 @@ baas.io는 Facebook으로 로그인/가입하는 기능을 제공하고 있습�
 
 - 이제 '앱 수정(Edit App)'을 선택합니다. 
 
-![<새 앱 만들기>](images/facebook_editApp.png)
+![<새 앱 만들기>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/facebook_editApp.png)
 
 - '네이티브 Android 앱(Native Android App)'세션을 엽니다. Key Hash란에 Step2에서 얻어낸 Key Hash를 입력하고 저장합니다.
 

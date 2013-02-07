@@ -127,7 +127,7 @@ baas.io는 Facebook으로 로그인/가입하는 기능을 제공하고 있습�
 		        
 				<meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/app_id"/>
 		        <activity
-		            android:name="com.kth.common.sns.tools.facebook.FacebookAuthActivity"
+		            android:name="com.firstandroidapp.MainActivity"
 		            android:label="@string/title_activity_facebook_sample"
 		            android:theme="@style/baas_AuthStyle" >
 		        </activity>
@@ -151,7 +151,7 @@ baas.io는 Facebook으로 로그인/가입하는 기능을 제공하고 있습�
 
 <b>Step8. Facebook 로그인에 성공하면 Facebook의 Access token을 얻어낼 수 있습니다.</b>
 
-	public class FacebookAuthActivity extends SherlockFragmentActivity {
+	public class MainActivity extends SherlockFragmentActivity {
 
 		...
 

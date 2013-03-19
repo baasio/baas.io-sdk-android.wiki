@@ -25,6 +25,7 @@ baas.io는 오픈 소스로 되어 있습니다. clone을 받으시거나 fork�
 <br>
 
 ## <b>라이브러리 의존성</b> ##
+다음의 라이브러리는 baas.io-sdk-android/BaasioAndroid/libs 에 이미 포함되어 있습니다.
 
 - gcm.jar
 

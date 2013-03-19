@@ -1,6 +1,8 @@
 # Getting Started
 
 본 가이드는 안드로이드 개발자를 위한 페이지이며 SDK 프로젝트를 Import하여 앱을 쉽게 개발하기 위한 가이드입니다. 
+baas.io Android SDK 는 오픈소스로 제공되고 있습니다. SDK 코드의 수정이나 개선된 내용은 pull request 를 요청하세요.
+android 개발자 여러분의 참여를 환영합니다.
 (Eclipse 기준)
 
 ## <b>※ 개발하기 전에 다시 한번 체크하기</b> ##
@@ -14,7 +16,7 @@
 
 **git clone**
 
-baas.io는 오픈 소스로 되어 있습니다. clone을 받으시거나 fork를 하셔서 자유롭게 이용하실 수 있습니다.
+baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거나 fork를 하셔서 자유롭게 이용하실 수 있습니다.
 
 	git clone https://github.com/baasio/baas.io-sdk-android.git
 

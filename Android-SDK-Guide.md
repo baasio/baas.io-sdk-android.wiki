@@ -4,6 +4,26 @@
 
 본 가이드는 baas.io Android SDK의 구조와 사용방법, 그리고 SDK를 이용하여 baas.io의 서비스들을 이용하는 방법을 가이드 합니다.
 
+#### > 변경 이력
+##### v0.8.2(현재)
+    - 비밀번호 변경 및 초기화 제공
+    - Push 단말 등록 개선
+
+###### v0.8.1
+    - 엔터티별 disconnect 기능 제공
+    - 회원 탈퇴시 자동 로그아웃 처리
+    - Push 단말 등록시 Tag 길이 제한(12자) 및 문자 제한 적용
+
+###### v0.8.0
+    - 간단한 설정으로 프로젝트 구성 지원
+    - 고객센터 등의 새로운 기능 제공
+    - 파일 사용성 강화
+    - 비동기 처리 기능 개선
+    - 클라이언트 SDK간의 구성과 사용법 표준화
+
+###### v0.1.0
+    - 최초 배포
+
 ## <b>※ 개발하기 전에 다시 한번 체크하기</b> ##
 
 - baas.io에 가입이 필요합니다. [baas.io 가입 페이지](https://baas.io/signUp.html)에서 가입하실 수 있습니다.
@@ -156,6 +176,22 @@ baas.io().setGcmEnabled()를 호출하면 UI Thread가 아닌 background에서 �
 		...
 	}
 
+***<b>※ Push가 정상 설정되었는지 확인하세요.</b>***
+>Push를 활성화를 하시면, 정상적으로 동작시키기 위해 아래 체크리스트를 확인 바랍니다.
+>
+>1. [baas.io 사이트](http://baas.io) 이동
+>2. 로그인 > My page 이동> Application 선택
+>3. 설정 > 푸시인증서 관리 
+>4. <b><CHECK!!></b> Android API KEY 등록되었는지 확인
+>5. <b><CHECK!!></b> 푸시 사용 설정이 사용함인지 확인
+>6. 데이터브라우저 > Role 선택 > guest 선택 > Permission 탭 선택
+>7. <b><CHECK!!></b>"/devices" Create 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices")
+>8. <b><CHECK!!></b>"/devices/\*" Update, Delete 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices/\*")
+>9. 데이터브라우저 > Role 선택 > default 선택 > Permission 탭 선택
+>10. <b><CHECK!!></b>설정된 Role이 "/device" Create와 "/devices/\*" Update, Delete를 포함하고 있는지 확인(v0.8.1 이전 버전은 "/pushes/devices", "/pushes/devices/\*")
+>
+><주> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
+
 **AndroidMenifest.xml**
 
 AndroidMenifest.xml파일은 앱이 실행되는데 꼭 필요한 정보를 담고 있는 파일입니다. 
@@ -234,7 +270,7 @@ baas.io를 초기화 해주기 위해 Application 클래스를 상속받은 클�
 
 생성하신 애플리케이션에서 회원 관리를 가입/로그인/탈퇴를 통하여 할 수 있습니다. 이런 기능은 BaasioUser 클래스가 담당하고 있습니다.
 
-참고로, baas.io에 저장된 데이터는 로그인 상태에 따라 접근을 제한할 수 있습니다. 이와 관련된 자세한 설명은 링크(Role)에서 확인하실 수 있습니다.
+참고로, baas.io에 저장된 데이터는 로그인 상태에 따라 접근을 제한할 수 있습니다. 이와 관련된 자세한 설명은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)에서 확인하실 수 있습니다.
 
 **BaasioUser 클래스**
 

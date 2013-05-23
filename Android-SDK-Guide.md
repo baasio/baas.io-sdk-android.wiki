@@ -392,6 +392,39 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
             }
         });
 
+***비밀번호 변경***
+
+현재 로그인되어 있는 사용자의 비밀번호를 변경합니다.
+기존 비밀번호와 새로운 비밀번호를 이용하여 비밀번호를 변경할 수 있습니다.
+
+	BaasioUser.changePasswordInBackground(
+		oldPassword, newPassword
+		new BaasioCallback<Boolean>() {
+
+            @Override
+            public void onException(BaasioException e) {
+                // 실패
+            }
+
+            @Override
+            public void onResponse(Boolean response) {
+                if (response == true) {
+                    //성공
+                }
+            }
+        });
+
+***비밀번호 초기화***
+
+Email주소 또는 username, user의 uuid를 이용하여 비밀번호를 초기화하기 위한 이메일을 발송하기 위한 url주소를 만듭니다.
+
+아래의 예제와 같이, 비밀번호를 초기화하기 위한 url을 브라우저로 열어 초기화를 진행합니다. 
+
+	Uri uri = BaasioUser.getResetPasswordUrl(email);
+
+    Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+    startActivity(intent);
+
 **AccessToken 과 ACTION_UNAUTHORIZED**
 
 AccessToken은 로그인할 때 발급되며, 발급된 AccessToken으로 회원을 인증합니다. 
@@ -696,6 +729,57 @@ Entity간에는 관계가 있을 수 있습니다. 예를 들어, A라는 게시
                 }
             });
 
+***그룹에 회원 추가하기***
+
+그룹에 회원을 추가합니다.
+
+	BaasioUser user = new BaasioUser();
+	user.setUuid(uuid);			// 추가하려는 회원의 uuid	
+
+	BaasioGroup entity = new BaasioGroup();
+	entity.setUuid(uuid);					// Group의 uuid
+	entity.addInBackground(
+			user
+			, new BaasioCallback<BaasioUser>() {
+
+                @Override
+                public void onException(BaasioException e) {
+                    // 실패
+                }
+
+                @Override
+                public void onResponse(BaasioUser response) {
+                    if (response != null) {
+                        // 성공
+                    }
+                }
+            });
+
+***그룹에 회원 제외하기***
+
+그룹에 회원을 제외합니다.
+
+	BaasioUser user = new BaasioUser();
+	user.setUuid(uuid);			// 제외하려는 회원의 uuid	
+
+	BaasioGroup entity = new BaasioGroup();
+	entity.setUuid(uuid);					// Group의 uuid
+	entity.removeInBackground(
+			user
+			, new BaasioCallback<BaasioUser>() {
+
+                @Override
+                public void onException(BaasioException e) {
+                    // 실패
+                }
+
+                @Override
+                public void onResponse(BaasioUser response) {
+                    if (response != null) {
+                        // 성공
+                    }
+                }
+            });
 
 <br>
 

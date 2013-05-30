@@ -29,7 +29,7 @@
 ## <b>※ 개발하기 전에 다시 한번 체크하기</b> ##
 
 - baas.io에 가입이 필요합니다. [baas.io 가입 페이지](https://baas.io/signUp.html)에서 가입하실 수 있습니다.
-- Android vDT 및 SDK를 항상 최신으로 유지하는 것을 권장합니다. 개발툴로 Eclipse를 이용하시는 분들은 [Installing the Eclipse Plugin 페이지](http://developer.android.com/sdk/installing/installing-adt.html)를 확인하시기 바랍니다.
+- Android ADT 및 SDK를 항상 최신으로 유지하는 것을 권장합니다. 개발툴은 ["Get the Android SDK"](http://developer.android.com/sdk/index.html)를 확인하시기 바랍니다.
 - Text file encoding 방법이 UTF-8 기준으로 개발되어 있습니다. 사용하시는 개발툴의 Text file encoding 설정이 UTF-8로 되어 있는지 확인합니다.
 - 처음 개발하실 때에는 [다운로드 페이지](https://baas.io/docs/ko/android/download.html)에서 Android용 baas.io Startup Project를 다운받아 사용하실 것을 권장합니다.
 
@@ -64,206 +64,6 @@ baas.io Android SDK는 아래와 같이 동기식(Sync), 비동기식(Async) 두
 				//실패
 			}
 		});
-
-
-<br>
-
-## <b>기본 설정</b> ##
-baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필요합니다.
-
-기본적인 baas.io의 기본적인 데이터 서비스를 사용하기 위해서는 Android 앱의 전역 클래스인 Application를 상속받아 baas.io().init()을 호출하여 초기화해 줘야합니다. 또한, baas.io의 Push기능을 사용하기 위해서는 baas.io().setGcmEnabled()을 호출해줘야합니다.
-
-다만, Push를 이용하기 위해서는 GCM관련 모듈을 추가 구현해야합니다. Startup Project에는 기본적인 GCM(Google Cloud Messaging)관련 모듈이 최적화되어 적용되어 있으니, Startup Project를 이용하여 개발하실 것을 권장합니다.
-
-추가 구현해야할 GCM 관련 모듈은 Android 개발자 사이트의 [Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 참고하시기 바랍니다.
-
-**초기화 및 종료 처리**
-
-앱의 Application클래스에서 Baas.io().init()을 호출하여 baas.io 계정과 애플리케이션 ID를 설정하여 baas.io기본 데이터 서비스를 이용할 수 있도록 설정합니다.
-
-앱이 종료되는 시점인 Application.onDestroy()에서는 Baas.io().uninit()을 호출하여 정상 종료될 수 있도록 설정합니다.
-
-	import com.kth.baasio.Baas;
-	import com.kth.baasio.callback.BaasioDeviceCallback;
-	import com.kth.baasio.entity.push.BaasioDevice;
-	import com.kth.baasio.exception.BaasioException;
-	import com.kth.common.utils.LogUtils;
-	
-	import android.app.Application;
-	import android.os.AsyncTask;
-
-	public class BaasioApplication extends Application {
-		...
-
-		@Override
-    	public void onCreate() {
-			...
-			Baas.io().init(						//baas.io 초기화
-					this	
-					, "https://api.baas.io"		//baas.io의 api서버 주소 
-					, "baasioid"				//baas.io에 가입한 id
-					, "applicationid"			//baas.io에 생성한 애플리케이션 id
-				);
-			...
-		}
-
-		...
-
-		@Override
-    	public void onTerminate() {
-			...
-	        Baas.io().uninit(this);					//baas.io 종료			
-			...
-	        super.onTerminate();
-	    }
-
-		...		
-	}
-
-**Push 기능 활성화**
-
-앞서 설명한 바와 같이 baas.io의 Push 기능을 이용하기 위해서는 GCM을 사용할 수 있도록 baas.io().setGCMEnabled()를 호출합니다. 이때, return 되는 AsyncTask는 앱이 종료될때 정상 종료될 수 있도록 cacel()을 호출하여 줍니다.
-
-baas.io().setGcmEnabled()를 호출하면 UI Thread가 아닌 background에서 단말 등록을 시도합니다. 이때 결과는 BaasioDeviceCallback으로 전달됩니다.
-
-
-	import com.kth.baasio.Baas;
-	import com.kth.baasio.callback.BaasioDeviceCallback;
-	import com.kth.baasio.entity.push.BaasioDevice;
-	import com.kth.baasio.exception.BaasioException;
-	import com.kth.common.utils.LogUtils;
-	
-	import android.app.Application;
-	import android.os.AsyncTask;
-
-	public class BaasioApplication extends Application {
-		
-		...
-		AsyncTask mGCMRegisterTask;
-		...
-
-		@Override
-    	public void onCreate() {
-			....
-			mGCMRegisterTask = Baas.io().setGcmEnabled(	//GCM 활성화
-					this
-					, null								//단말기를 등록할때 구분하기 위한 태그정보 ex) "female,orange"
-					, new BaasioDeviceCallback() {		//등록 결과를 받기 위한 Callback
-		            	@Override
-			            public void onException(BaasioException e) {
-			                // 실패
-			            }
-			
-			            @Override
-			            public void onResponse(BaasioDevice response) {
-			                // 성공
-		            	}
-	        		}
-					, BaasioConfig.GCM_SENDER_ID		//GCM Sender ID
-				);
-		}
-
-		...
-
-		@Override
-    	public void onTerminate() {
-			...
-	        if (mGCMRegisterTask != null) {
-	            mGCMRegisterTask.cancel(true);			//GCM 등록 작업 취소
-	        }
-			...
-			super.onTerminate();
-	    }
-
-		...
-	}
-
-***<b>※ Push가 정상 설정되었는지 확인하세요.</b>***
->Push를 활성화를 하시면, 정상적으로 동작시키기 위해 아래 체크리스트를 확인 바랍니다.
->
->1. [baas.io 사이트](http://baas.io) 이동
->2. 로그인 > My page 이동> Application 선택
->3. 설정 > 푸시인증서 관리 
->4. <b><CHECK!!></b> Android API KEY 등록되었는지 확인
->5. <b><CHECK!!></b> 푸시 사용 설정이 사용함인지 확인
->6. 데이터브라우저 > Role 선택 > guest 선택 > Permission 탭 선택
->7. <b><CHECK!!></b>"/devices" Create 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices")
->8. <b><CHECK!!></b>"/devices/\*" Update, Delete 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices/\*")
->9. 데이터브라우저 > Role 선택 > default 선택 > Permission 탭 선택
->10. <b><CHECK!!></b>설정된 Role이 "/device" Create와 "/devices/\*" Update, Delete를 포함하고 있는지 확인(v0.8.1 이전 버전은 "/pushes/devices", "/pushes/devices/\*")
->
-><주> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
-
-**AndroidMenifest.xml**
-
-AndroidMenifest.xml파일은 앱이 실행되는데 꼭 필요한 정보를 담고 있는 파일입니다. 
-
-자세한 내용은 [AndroidMenifest.xml](http://developer.android.com/guide/topics/manifest/manifest-intro.html)페이지를 참고하시기 바랍니다.
-
-baas.io Android SDK를 이용하기 위해서는, Android 앱의 AndroidMenifest.xml파일에 몇가지 퍼미션과 클래스 등록을 해주어야 합니다.
-
-***퍼미션 설정하기***
-
-퍼미션을 설정하기에 앞서 기본적인 퍼미션에 대한 지식이 필요합니다. 자세한 내용은 [Permissions](http://developer.android.com/guide/topics/security/permissions.html)을 참고하시기 바랍니다.
-
-baas.io는 인터넷 통신을 이용하여 서버와 접속합니다. 따라서, android.permission.INTERNET 퍼미션을 설정해야 합니다.
-
-	<uses-permission android:name="android.permission.INTERNET" />
-	
-Push를 이용하기 위해 퍼미션을 설정합니다.
-
-	<permission
-        android:name="com.kth.baasio.sample.permission.C2D_MESSAGE"
-        android:protectionLevel="signature" />
-    <uses-permission android:name="com.kth.baasio.sample.permission.C2D_MESSAGE" />
-    
-    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
-    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
-    <uses-permission android:name="android.permission.USE_CREDENTIALS" />
-
-***클래스 등록***
-
-baas.io를 초기화 해주기 위해 Application 클래스를 상속받은 클래스를 application에 클래스로 등록해 줍니다. 또한 Push 서비스를 이용하신다면 GCM관련 모듈도 등록해 줍니다.
-
-	<!--  전역 클래스 등록 -->
-	<application
-        android:name=".BaasioApplication"
-        android:icon="@drawable/ic_launcher"
-        android:label="@string/app_name">
-	
-		...
-
-		<!--  GCM관련 모듈 등록 -->
-		<!--
-          BroadcastReceiver that will receive the C2DM messages from GCM
-          services and handle them to the custom IntentService.
-
-          The com.google.android.c2dm.permission.SEND permission is necessary
-          so only GCM services can send data messages for the app.
-        -->
-		<receiver
-            android:name=".gcm.GCMRedirectedBroadcastReceiver"
-            android:permission="com.google.android.c2dm.permission.SEND" >
-            <intent-filter>
-                <!-- Receives the actual messages. -->
-                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
-                <!-- Receives the registration id. -->
-                <action android:name="com.google.android.c2dm.intent.REGISTRATION" />
-
-                <category android:name="{your app package}" />
-            </intent-filter>
-        </receiver>
-
-        <!--
-          Application-specific subclass of GCMBaseIntentService that will
-          handle received messages.
-
-          By default, it must be named .GCMIntentService, unless the
-          application uses a custom BroadcastReceiver that redefines its name.
-        -->
-        <service android:name=".gcm.GCMIntentService" />
-	</application>
 
 
 <br>
@@ -1378,6 +1178,21 @@ BaasioMessage의 setMessage를 이용하여 iOS APNS 전송 규격을 맞춰 줍
                 }
             });
 
+***<b>※ Push가 정상 설정되었는지 확인하세요.</b>***
+>Push를 활성화를 하시면, 정상적으로 동작시키기 위해 아래 체크리스트를 확인 바랍니다.
+>
+>1. [baas.io 사이트](http://baas.io) 이동
+>2. 로그인 > My page 이동> Application 선택
+>3. 설정 > 푸시인증서 관리 
+>4. <b><CHECK!!></b> Android API KEY 등록되었는지 확인
+>5. <b><CHECK!!></b> 푸시 사용 설정이 사용함인지 확인
+>6. 데이터브라우저 > Role 선택 > guest 선택 > Permission 탭 선택
+>7. <b><CHECK!!></b>"/devices" Create 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices")
+>8. <b><CHECK!!></b>"/devices/\*" Update, Delete 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices/\*")
+>9. 데이터브라우저 > Role 선택 > default 선택 > Permission 탭 선택
+>10. <b><CHECK!!></b>설정된 Role이 "/device" Create와 "/devices/\*" Update, Delete를 포함하고 있는지 확인(v0.8.1 이전 버전은 "/pushes/devices", "/pushes/devices/\*")
+>
+><주> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
 
 <br>
 

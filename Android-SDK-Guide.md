@@ -1,5 +1,3 @@
-# Android SDK Guide
-
 [baas.io](https://baas.io)에서는 앱 개발자 분들이 많이 사용하시는 사용자 관리, 파일 업/다운로드, Push 메시지 송/수신, 고객센터 등의 기능을 손쉽게 사용할 수 있는 클라우드 기반 서비스를 제공합니다.
 
 본 가이드는 baas.io Android SDK의 구조와 사용방법, 그리고 SDK를 이용하여 baas.io의 서비스들을 이용하는 방법을 가이드 합니다.
@@ -76,7 +74,7 @@ baas.io Android SDK는 아래와 같이 동기식(Sync), 비동기식(Async) 두
 
 <br>
 
-## <b>회원 관리 서비스</b> ##
+## <b>User 서비스</b> ##
 
 생성하신 애플리케이션에서 회원 관리를 가입/로그인/탈퇴를 통하여 할 수 있습니다. 이런 기능은 BaasioUser 클래스가 담당하고 있습니다.
 
@@ -307,11 +305,155 @@ AccessToken이 만료된 상태에서 API를 호출하면, BaasioException이 �
 
 인증에 대한 자세한 내용은 개발가이드의 [인증 시스템](https://stage.baas.io/docs/ko/devguide/authentication.html)를 참고하시기 바랍니다.
 
+<br>
 
+## <b>Group 서비스</b> ##
+
+회원들의 그룹을 만들 수 있습니다. 그룹을 생성/삭제/수정할 수 있으며, User를 그룹에 추가 또는 삭제 할 수 있습니다.
+
+***그룹 만들기(save)***
+
+이름을 정하여 그룹을 생성합니다.
+
+	BaasioGroup group = new BaasioGroup();
+	group.setTitle("그룹 표시 내용");			// 그룹 표시내용
+    group.setPath("group1");				// 그룹 Unique한 Path 이름
+    group.saveInBackground(
+			new BaasioCallback<BaasioGroup>() {
+
+                @Override
+                public void onException(BaasioException e) {
+                    // 실패
+                }
+
+                @Override
+                public void onResponse(BaasioGroup response) {
+                    if (response != null) {
+                        // 성공
+                    }
+                }
+            });
+
+***그룹 가져오기(get)***
+
+그룹 정보를 가져옵니다.
+
+	BaasioGroup entity = new BaasioGroup();
+	entity.setUuid(uuid);					// Group의 uuid
+	entity.getInBackground(
+			new BaasioCallback<BaasioGroup>() {
+
+                @Override
+                public void onException(BaasioException e) {
+                    // 실패
+                }
+
+                @Override
+                public void onResponse(BaasioGroup response) {
+                    if (response != null) {
+                        // 성공
+                    }
+                }
+            });
+
+***그룹 수정하기(update)***
+
+그룹 정보를 가져옵니다.
+
+	BaasioGroup entity = new BaasioGroup();
+	entity.setUuid(uuid);					// Group의 uuid
+	entity.getInBackground(
+			new BaasioCallback<BaasioGroup>() {
+
+                @Override
+                public void onException(BaasioException e) {
+                    // 실패
+                }
+
+                @Override
+                public void onResponse(BaasioGroup response) {
+                    if (response != null) {
+                        // 성공
+                    }
+                }
+            });
+***그룹 삭제하기(delete)***
+
+그룹을 삭제합니다.
+
+	BaasioGroup entity = new BaasioGroup();
+	entity.setUuid(uuid);					// Group의 uuid
+	entity.deleteInBackground(
+			new BaasioCallback<BaasioGroup>() {
+
+                @Override
+                public void onException(BaasioException e) {
+                    // 실패
+                }
+
+                @Override
+                public void onResponse(BaasioGroup response) {
+                    if (response != null) {
+                        // 성공
+                    }
+                }
+            });
+
+***그룹에 회원 추가하기***
+
+그룹에 회원을 추가합니다.
+
+	BaasioUser user = new BaasioUser();
+	user.setUuid(uuid);			// 추가하려는 회원의 uuid	
+
+	BaasioGroup entity = new BaasioGroup();
+	entity.setUuid(uuid);					// Group의 uuid
+	entity.addInBackground(
+			user
+			, new BaasioCallback<BaasioUser>() {
+
+                @Override
+                public void onException(BaasioException e) {
+                    // 실패
+                }
+
+                @Override
+                public void onResponse(BaasioUser response) {
+                    if (response != null) {
+                        // 성공
+                    }
+                }
+            });
+
+***그룹에 회원 제외하기***
+
+그룹에 회원을 제외합니다.
+
+	BaasioUser user = new BaasioUser();
+	user.setUuid(uuid);			// 제외하려는 회원의 uuid	
+
+	BaasioGroup entity = new BaasioGroup();
+	entity.setUuid(uuid);					// Group의 uuid
+	entity.removeInBackground(
+			user
+			, new BaasioCallback<BaasioUser>() {
+
+                @Override
+                public void onException(BaasioException e) {
+                    // 실패
+                }
+
+                @Override
+                public void onResponse(BaasioUser response) {
+                    if (response != null) {
+                        // 성공
+                    }
+                }
+            });
 <br>
 
 
-## <b>데이터 서비스</b> ##
+## <b>Data 서비스</b> ##
 
 baas.io는 데이터를 저장하고 조회하는 기능을 제공합니다. 커스텀 Entity를 생성하기 위해서는 BaasioEntity 클래스를 이용합니다.
 
@@ -539,154 +681,11 @@ Entity간에는 관계가 있을 수 있습니다. 예를 들어, A라는 게시
                 }
             });
 
-**회원 그룹 관리**
-
-회원들의 그룹을 만들 수 있습니다. Entity를 생성하는 방법과 동일한 방법으로 생성/삭제/수정할 수 있습니다.
-
-***그룹 만들기(save)***
-
-이름을 정하여 그룹을 생성합니다.
-
-	BaasioGroup group = new BaasioGroup();
-	group.setTitle("그룹 표시 내용");			// 그룹 표시내용
-    group.setPath("group1");				// 그룹 Unique한 Path 이름
-    group.saveInBackground(
-			new BaasioCallback<BaasioGroup>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioGroup response) {
-                    if (response != null) {
-                        // 성공
-                    }
-                }
-            });
-
-***그룹 가져오기(get)***
-
-그룹 정보를 가져옵니다.
-
-	BaasioGroup entity = new BaasioGroup();
-	entity.setUuid(uuid);					// Group의 uuid
-	entity.getInBackground(
-			new BaasioCallback<BaasioGroup>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioGroup response) {
-                    if (response != null) {
-                        // 성공
-                    }
-                }
-            });
-
-***그룹 수정하기(update)***
-
-그룹 정보를 가져옵니다.
-
-	BaasioGroup entity = new BaasioGroup();
-	entity.setUuid(uuid);					// Group의 uuid
-	entity.getInBackground(
-			new BaasioCallback<BaasioGroup>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioGroup response) {
-                    if (response != null) {
-                        // 성공
-                    }
-                }
-            });
-***그룹 삭제하기(delete)***
-
-그룹을 삭제합니다.
-
-	BaasioGroup entity = new BaasioGroup();
-	entity.setUuid(uuid);					// Group의 uuid
-	entity.deleteInBackground(
-			new BaasioCallback<BaasioGroup>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioGroup response) {
-                    if (response != null) {
-                        // 성공
-                    }
-                }
-            });
-
-***그룹에 회원 추가하기***
-
-그룹에 회원을 추가합니다.
-
-	BaasioUser user = new BaasioUser();
-	user.setUuid(uuid);			// 추가하려는 회원의 uuid	
-
-	BaasioGroup entity = new BaasioGroup();
-	entity.setUuid(uuid);					// Group의 uuid
-	entity.addInBackground(
-			user
-			, new BaasioCallback<BaasioUser>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioUser response) {
-                    if (response != null) {
-                        // 성공
-                    }
-                }
-            });
-
-***그룹에 회원 제외하기***
-
-그룹에 회원을 제외합니다.
-
-	BaasioUser user = new BaasioUser();
-	user.setUuid(uuid);			// 제외하려는 회원의 uuid	
-
-	BaasioGroup entity = new BaasioGroup();
-	entity.setUuid(uuid);					// Group의 uuid
-	entity.removeInBackground(
-			user
-			, new BaasioCallback<BaasioUser>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioUser response) {
-                    if (response != null) {
-                        // 성공
-                    }
-                }
-            });
 
 <br>
 
 
-## <b>데이터 질의(Query)하기</b> ##
+## <b>데이터 질의(Query)</b> ##
 
 baas.io로 저장된 Entity를 질의하여 검색할 수 있습니다. BaasioQuery를 통하여 모든 Collection의 Entity를 검색할 수 있습니다. 
 
@@ -842,7 +841,7 @@ Group에 속한 User를 검색할 수 있습니다. BaasioGroup 객체는 Group 
 <br>
 
 
-## <b>파일 서비스</b> ##
+## <b>File 서비스</b> ##
 
 baas.io의 파일 서비스는 BaasioFile 클래스로 이용하실 수 있습니다.
 

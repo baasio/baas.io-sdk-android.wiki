@@ -1,5 +1,3 @@
-# Android Facebook 연동 Guide
-
 baas.io는 Facebook으로 로그인/가입하는 기능을 제공하고 있습니다. 이 기능을 이용하기 위해서는 Facebook의 Access token이 필요합니다. 
 
 이 가이드를 통해 [Facebook SDK for Android v3.0](http://developers.facebook.com/android/)을 이용하여 Facebook의 Access token을 얻는 방법을 가이드합니다. 더 자세한 내용은 [Facebook SDK for Android](http://developers.facebook.com/android/) 페이지를 참고바랍니다.

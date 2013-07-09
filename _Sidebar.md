@@ -17,7 +17,7 @@
 		- [File 서비스](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#file-)
 		- [Push 서비스](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#push-)
 		- [고객센터 서비스](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#-)
-	- [Facebook Login](https://github.com/baasio/baas.io-sdk-android/wiki/Facebook)
+	- [Facebook Login](https://github.com/baasio/baas.io-sdk-android/wiki/Facebook-Guide)
 - [Help Center UI Library](https://github.com/baasio/baas.io-helpcenter-android) ([Wiki](https://github.com/baasio/baas.io-helpcenter-android/wiki))
 - [Sample Project](https://github.com/baasio/baas.io-sample-android) ([Wiki](https://github.com/baasio/baas.io-sample-android/wiki))
 - [Startup Project](https://github.com/baasio/baas.io-startup-android) ([Wiki](https://github.com/baasio/baas.io-startup-android/wiki))

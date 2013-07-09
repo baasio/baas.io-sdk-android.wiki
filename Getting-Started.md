@@ -127,7 +127,7 @@ baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필�
 
 추가 구현해야할 GCM 관련 모듈은 Android 개발자 사이트의 [Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 참고하시기 바랍니다.
 
-**초기화 및 종료 처리**
+###초기화 및 종료 처리
 
 앱의 Application클래스에서 Baas.io().init()을 호출하여 baas.io 계정과 애플리케이션 ID를 설정하여 baas.io기본 데이터 서비스를 이용할 수 있도록 설정합니다.
 
@@ -170,7 +170,7 @@ baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필�
 		...		
 	}
 
-**Push 기능 활성화**
+###Push 기능 활성화
 
 앞서 설명한 바와 같이 baas.io의 Push 기능을 이용하기 위해서는 GCM을 사용할 수 있도록 baas.io().setGCMEnabled()를 호출합니다. 이때, return 되는 AsyncTask는 앱이 종료될때 정상 종료될 수 있도록 cacel()을 호출하여 줍니다.
 

@@ -8,15 +8,15 @@
 			- [초기화 및 종료처리](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#---)
 			- [Push 기능 활성화](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#push--)
 	- [SDK Guide](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide)
-		- 변경이력
-		- SDK API 구조
-		- User 서비스
-		- Group 서비스
-		- Data 서비스
-		- 데이터 질의(Query)
-		- File 서비스
-		- Push 서비스
-		- 고객센터 서비스
+		- [변경이력](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#--)
+		- [SDK API 구조](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#sdk-api-)
+		- [User 서비스](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#user-)
+		- [Group 서비스](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#group-)
+		- [Data 서비스](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#data-)
+		- [데이터 질의(Query)](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#-query)
+		- [File 서비스](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#file-)
+		- [Push 서비스](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#push-)
+		- [고객센터 서비스](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#-)
 	- [Facebook Login](https://github.com/baasio/baas.io-sdk-android/wiki/Facebook)
 - [Help Center UI Library](https://github.com/baasio/baas.io-helpcenter-android) ([Wiki](https://github.com/baasio/baas.io-helpcenter-android/wiki))
 - [Sample Project](https://github.com/baasio/baas.io-sample-android) ([Wiki](https://github.com/baasio/baas.io-sample-android/wiki))

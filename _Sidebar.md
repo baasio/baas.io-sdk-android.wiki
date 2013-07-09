@@ -5,8 +5,8 @@
 			- [(방법1)Jar 라이브러리로 Import](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-jar--import)
 			- [(방법2)Project로 Import](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-project-import)
 		- [기본 설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-)
-			- 초기화 및 종료처리
-			- Push 기능 활성화
+			- [초기화 및 종료처리](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#---)
+			- [Push 기능 활성화](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#push--)
 	- [SDK Guide](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide)
 	- [Facebook Login](https://github.com/baasio/baas.io-sdk-android/wiki/Facebook)
 - [Help Center UI Library](https://github.com/baasio/baas.io-helpcenter-android) ([Wiki](https://github.com/baasio/baas.io-helpcenter-android/wiki))

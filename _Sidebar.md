@@ -1,6 +1,6 @@
 - [Android SDK](https://github.com/baasio/baas.io-sdk-android) 
 	- [Getting Started](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started)
-		- [새로운 프로젝트 생성하기](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#새로운 프로젝트 생성하기)
+		- [새로운 프로젝트 생성하기](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#100)
 		- baas.io Android SDK와 연동하기
 			- (방법1)Jar 라이브러리로 Import
 			- (방법2)Project로 Import

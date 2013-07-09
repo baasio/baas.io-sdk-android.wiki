@@ -1,7 +1,12 @@
-## Quick link ##
-
 - [Android SDK](https://github.com/baasio/baas.io-sdk-android) 
 	- [Getting Started](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started)
+		- [새로운 프로젝트 생성하기](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#새로운 프로젝트 생성하기)
+		- baas.io Android SDK와 연동하기
+			- (방법1)Jar 라이브러리로 Import
+			- (방법2)Project로 Import
+		- 기본 설정
+			- 초기화 및 종료처리
+			- Push 기능 활성화
 	- [SDK Guide](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide)
 	- [Facebook Login](https://github.com/baasio/baas.io-sdk-android/wiki/Facebook)
 - [Help Center UI Library](https://github.com/baasio/baas.io-helpcenter-android) ([Wiki](https://github.com/baasio/baas.io-helpcenter-android/wiki))

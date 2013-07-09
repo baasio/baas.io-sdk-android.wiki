@@ -1,5 +1,3 @@
-# Home
-
 본 가이드는 안드로이드 개발자를 위한 페이지이며 SDK 다운로드 정보를 참고하여 필요한 개발환경 구성이 완료된 상태를 기준으로 구성되어 있습니다.
 
 baas.io에서는 앱 개발자 분들이 많이 사용하시는 사용자 관리, 파일 업/다운로드, Push 메시지 송/수신, 고객센터 등의 기능을 손쉽게 사용할 수 있는 클라우드 기반 서비스를 제공합니다.
@@ -16,8 +14,8 @@ baas.io에서 제공되는 Android SDK는 REST API에 익숙하지 않은 Androi
 - [Google cloud messaging](http://developer.android.com/google/gcm/index.html)
 	- gcm.jar
 - [Spring for android](http://www.springsource.org/spring-android)
-	- spring-android-core-1.0.0.RELEASE.jar
-	- spring-android-rest-template-1.0.0.RELEASE.jar
+	- spring-android-core-1.0.1.RELEASE.jar
+	- spring-android-rest-template-1.0.1.RELEASE.jar
 - [Jackson](http://jackson.codehaus.org/)
 	- jackson-core-asl-1.9.1.jar
 	- jackson-mapper-asl-1.9.1.jar

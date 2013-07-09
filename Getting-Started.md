@@ -1,5 +1,3 @@
-# Getting Started
-
 본 가이드는 안드로이드 개발자를 위한 페이지이며 SDK를 Import하여 앱을 쉽게 개발하기 위한 가이드입니다. 
 
 가이드를 보실 때에 [Startup Project](https://github.com/baasio/baas.io-startup-android)의 [소스](https://github.com/baasio/baas.io-startup-android/archive/master.zip)와 비교하시면 쉽게 이해가 될 것입니다.
@@ -18,7 +16,7 @@ android 개발자 여러분의 참여를 환영합니다.
 <br>
 
 
-## <b>새로운 프로젝트 생성하기</b>
+## <a id="새로운 프로젝트 생성하기"><b>새로운 프로젝트 생성하기</b></a>
 
 baas.io를 이용하여 개발할 App의 프로젝트를 생성합니다.
 
@@ -32,11 +30,11 @@ baas.io를 이용하여 개발할 App의 프로젝트를 생성합니다.
 
 <br>
 
-## baas.io Android SDK와 연동하기
+## <a id="baas.io Android SDK와 연동하기">baas.io Android SDK와 연동하기</a>
 
 앞에서 생성한 프로젝트와 baas.io Android SDK를 연동합니다. Import하는 방법은 jar 라이브러리로 Import하는 방법과 Project로 Import하는 방법이 있습니다.
 
-### <b>> Jar 라이브러리로 Import</b>
+### <a id="Jar 라이브러리로 Import"><b>> Jar 라이브러리로 Import</b></a>
 
 jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적으로 Build Path를 설정해 주어야 합니다. 이전 버전은 "Step 3. Build path 설정"을 하지 않아도 됩니다.
 
@@ -64,12 +62,12 @@ jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적�
 	- Push 서비스를 위한 [Google Cloud Messaging](http://developer.android.com/google/gcm/gs.html) 라이브러리입니다.
 - jackson-core.asl-1.9.1.jar, jackson-mapper-asl-1.9.1.jar
 	- JSON 파서로 [Jackson](http://jackson.codehaus.org/)을 사용하고 있습니다.
-- spring-android-core-1.0.0.RELEASE.jar, spring-android-rest-template-1.0.0.RELEASE.jar
+- spring-android-core-1.0.1.RELEASE.jar, spring-android-rest-template-1.0.1.RELEASE.jar
 	- 서버 통신 모듈은 [Spring for android](http://www.springsource.org/spring-android)를 사용하고 있습니다.
 - slf4j-android-1.6.1-RC1.jar
 	- 로그를 위한 모듈입니다.
 
-### <b>> Project로 Import</b>
+### <a id="Project로 Import"><b>> Project로 Import</b></a>
 
 Project로 Import합니다. baas.io Android SDK와 연동하여 디버깅을 할 수 있습니다.
 
@@ -120,7 +118,7 @@ baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거�
 <br>
 
 
-## <b>기본 설정</b> ##
+## <a id="기본 설정"><b>기본 설정</b></a> ##
 baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필요합니다.
 
 기본적인 baas.io의 기본적인 데이터 서비스를 사용하기 위해서는 Android 앱의 전역 클래스인 Application를 상속받아 baas.io().init()을 호출하여 초기화해 줘야합니다. 또한, baas.io의 Push기능을 사용하기 위해서는 baas.io().setGcmEnabled()을 호출해줘야합니다.
@@ -129,7 +127,7 @@ baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필�
 
 추가 구현해야할 GCM 관련 모듈은 Android 개발자 사이트의 [Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 참고하시기 바랍니다.
 
-**초기화 및 종료 처리**
+**<a id="초기화 및 종료 처리">초기화 및 종료 처리</a>**
 
 앱의 Application클래스에서 Baas.io().init()을 호출하여 baas.io 계정과 애플리케이션 ID를 설정하여 baas.io기본 데이터 서비스를 이용할 수 있도록 설정합니다.
 
@@ -172,7 +170,7 @@ baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필�
 		...		
 	}
 
-**Push 기능 활성화**
+**<a id="Push 기능 활성화">Push 기능 활성화</a>**
 
 앞서 설명한 바와 같이 baas.io의 Push 기능을 이용하기 위해서는 GCM을 사용할 수 있도록 baas.io().setGCMEnabled()를 호출합니다. 이때, return 되는 AsyncTask는 앱이 종료될때 정상 종료될 수 있도록 cacel()을 호출하여 줍니다.
 
@@ -249,9 +247,9 @@ baas.io는 인터넷 통신을 이용하여 서버와 접속합니다. 따라서
 Push를 이용하기 위해 퍼미션을 설정합니다.
 
 	<permission
-        android:name="com.kth.baasio.sample.permission.C2D_MESSAGE"
+        android:name="{package명}.permission.C2D_MESSAGE"
         android:protectionLevel="signature" />
-    <uses-permission android:name="com.kth.baasio.sample.permission.C2D_MESSAGE" />
+    <uses-permission android:name="{package명}.permission.C2D_MESSAGE" />
     
     <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
     <uses-permission android:name="android.permission.GET_ACCOUNTS" />
@@ -279,7 +277,7 @@ baas.io를 초기화 해주기 위해 Application 클래스를 상속받은 클�
           so only GCM services can send data messages for the app.
         -->
 		<receiver
-            android:name=".gcm.GCMRedirectedBroadcastReceiver"
+            android:name="{package명}.gcm.GCMRedirectedBroadcastReceiver"
             android:permission="com.google.android.c2dm.permission.SEND" >
             <intent-filter>
                 <!-- Receives the actual messages. -->
@@ -287,7 +285,7 @@ baas.io를 초기화 해주기 위해 Application 클래스를 상속받은 클�
                 <!-- Receives the registration id. -->
                 <action android:name="com.google.android.c2dm.intent.REGISTRATION" />
 
-                <category android:name="{your app package}" />
+                <category android:name="{package명}" />
             </intent-filter>
         </receiver>
 
@@ -298,10 +296,10 @@ baas.io를 초기화 해주기 위해 Application 클래스를 상속받은 클�
           By default, it must be named .GCMIntentService, unless the
           application uses a custom BroadcastReceiver that redefines its name.
         -->
-        <service android:name=".gcm.GCMIntentService" />
+        <service android:name="{package명}.gcm.GCMIntentService" />
 	</application>
 
-***<b>※ Push가 정상 설정되었는지 확인하세요.</b>***
+***<b>※ 잘 안되시나요? Push가 정상 설정되었는지 확인하세요.</b>***
 >Push를 활성화를 하시면, 정상적으로 동작시키기 위해 아래 체크리스트를 확인 바랍니다.
 >
 >1. [baas.io 사이트](http://baas.io) 이동
@@ -314,7 +312,26 @@ baas.io를 초기화 해주기 위해 Application 클래스를 상속받은 클�
 >8. <b><CHECK!!></b>"/devices/\*" Update, Delete 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices/\*")
 >9. 데이터브라우저 > Role 선택 > default 선택 > Permission 탭 선택
 >10. <b><CHECK!!></b>설정된 Role이 "/device" Create와 "/devices/\*" Update, Delete를 포함하고 있는지 확인(v0.8.1 이전 버전은 "/pushes/devices", "/pushes/devices/\*")
+>11. <b><CHECK!!></b>프로젝트의 AndroidMenifest.xml 파일을 열어 아래와 같이 package 명이 제대로 들어가 있는지 확인합니다.
 >
+		<permission
+       		android:name="{package명}.permission.C2D_MESSAGE"
+	        android:protectionLevel="signature" /> 
+		...
+		<receiver
+            android:name="{package명}.gcm.GCMRedirectedBroadcastReceiver"
+            android:permission="com.google.android.c2dm.permission.SEND" >
+            <intent-filter>
+                <!-- Receives the actual messages. -->
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+                <!-- Receives the registration id. -->
+                <action android:name="com.google.android.c2dm.intent.REGISTRATION" />
+                <category android:name="{package명}" />
+            </intent-filter>
+        </receiver>
+		...
+		<service android:name="{package명}.gcm.GCMIntentService" />
+> 
 ><주> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
 
 

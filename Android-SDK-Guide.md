@@ -5,7 +5,15 @@
 본 가이드는 baas.io Android SDK의 구조와 사용방법, 그리고 SDK를 이용하여 baas.io의 서비스들을 이용하는 방법을 가이드 합니다.
 
 #### > 변경 이력
-##### v0.8.2(현재)
+##### v0.8.3(현재)
+	- 로그인된 사용자 업데이트시 기능 개선
+	- connect/disconnect 기능 개선
+	- 비밀번호 리셋 기능 추가
+	- Push 메시지의 custom 필드 지원
+	- Entity Bulk 생성 기능 추가
+	- Spring for android 버전 교체(v1.0.0 => v1.0.1)
+ 
+##### v0.8.2
     - 비밀번호 변경 및 초기화 제공
     - Push 단말 등록 개선
     - 파일 다운로드 기능 개선
@@ -254,14 +262,39 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
 
 ***비밀번호 초기화***
 
-Email주소 또는 username, user의 uuid를 이용하여 비밀번호를 초기화하기 위한 이메일을 발송하기 위한 url주소를 만듭니다.
+비밀번호를 초기화 하는 방법은 두 가지 방법으로 제공합니다.
 
-아래의 예제와 같이, 비밀번호를 초기화하기 위한 url을 브라우저로 열어 초기화를 진행합니다. 
+1. Url을 얻어 Browser를 통해 초기화
 
-	Uri uri = BaasioUser.getResetPasswordUrl(email);
+	Email주소 또는 username, user의 uuid를 이용하여 비밀번호를 초기화하기 위한 이메일을 발송하기 위한 url주소를 만듭니다.
 
-    Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-    startActivity(intent);
+	아래의 예제와 같이, 비밀번호를 초기화하기 위한 url을 브라우저로 열어 초기화를 진행합니다. 
+
+		Uri uri = BaasioUser.getResetPasswordUrl(email);
+
+    	Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+    	startActivity(intent);
+
+2. API를 직접 호출하여 초기화
+	
+	API를 직접 호출하여 이메일을 바로 발송할 수도 있습니다.
+
+	아래 예제와 같이 호출하여 비밀번호를 초기화하기 위한 이메일을 발송합니다.
+
+		BaasioUser.resetPasswordInBackground(email, new BaasioCallback<Boolean>() {
+
+            @Override
+            public void onResponse(Boolean response) {
+                if(response) {
+					// 성공
+				}
+            }
+
+            @Override
+            public void onException(BaasioException e) {
+                // 실패
+            }
+        });
 
 **AccessToken 과 ACTION_UNAUTHORIZED**
 
@@ -310,6 +343,36 @@ Entity를 저장(생성)합니다.
                     }
                 }
             });
+
+***Entity 한꺼번에 저장(save)***
+
+Entity를 한꺼번에 저장(생성)합니다.
+
+	BaasioEntity entity1 = new BaasioEntity("bulk");
+	entity1.setProperty("test","test1");
+
+	BaasioEntity entity2 = new BaasioEntity("bulk");
+	entity2.setProperty("test","test2");
+
+	List<BaasioEntity> entities = new ArrayList<BaasioEntity>();
+	entities.add(entity1);
+	entities.add(entity2);
+
+	BaasioEntity.saveInBackground("bulk", entities,
+                new BaasioCallback<List<BaasioEntity>>() {
+
+                    @Override
+                    public void onResponse(List<BaasioEntity> response) {
+						if(response != null && response.size() > 0) {
+							// 성공
+						}
+                    }
+
+                    @Override
+                    public void onException(BaasioException e) {
+                        // 실패
+                    }
+                });
 
 ***Entity 가져오기(get)***
 
@@ -431,9 +494,9 @@ Entity간에는 관계가 있을 수 있습니다. 예를 들어, A라는 게시
 				        public void onResponse(BaasioEntity response) {
 							// 댓글 생성 성공 및 댓글을 본글과 연결
 				            mPost.connectInBackground(			// 본글(mPost) Entity와 댓글 Entity를 연결
-									BaasioEntity.class			// 호출하는 Entity(본글)의 class type
-									, "write_comment"			// 관계 이름
+									"write_comment"			// 관계 이름
 									, response					// 댓글 Entity
+									, BaasioEntity.class		// 댓글 Entity의 Class
 									, new BaasioCallback<BaasioEntity>() {
 				
 				                        @Override
@@ -460,6 +523,7 @@ Entity간에는 관계가 있을 수 있습니다. 예를 들어, A라는 게시
 	mPost.disconnectInBackground(		// 본글 Entity와 댓글 Entity의 연결 해제
 			"write_comment"			// 댓글 Entity
 			, comment
+			, BaasioEntity.class	// 댓글 Entity의 Class
 			, new BaasioCallback<BaasioEntity>() {
 
                 @Override
@@ -1178,7 +1242,36 @@ BaasioMessage의 setMessage를 이용하여 iOS APNS 전송 규격을 맞춰 줍
                 }
             });
 
-***<b>※ Push가 정상 설정되었는지 확인하세요.</b>***
+***커스텀 필드와 함께 발송(v0.8.3 이후 적용)***
+
+추가로 다른 필드를 넣어서 메시지를 전송할 수 있습니다.
+
+	BaasioPayload payload = new BaasioPayload();
+    payload.setAlert("커스텀 필드와 함께 전체발송");
+    payload.setProperty("extra", "커스텀필드");
+
+	BaasioMessage message = new BaasioMessage();
+    message.setPayload(payload);
+
+	BaasioPush.sendPushInBackground(
+		message
+		, new BaasioCallback<BaasioMessage>() {
+
+                @Override
+                public void onException(BaasioException e) {
+                    // 실패
+                }
+
+                @Override
+                public void onResponse(BaasioMessage response) {
+                    if (response != null) {
+                        // 성공
+                    }
+
+                }
+            });
+
+***<b>※ 잘 안되시나요? Push가 정상 설정되었는지 확인하세요.</b>***
 >Push를 활성화를 하시면, 정상적으로 동작시키기 위해 아래 체크리스트를 확인 바랍니다.
 >
 >1. [baas.io 사이트](http://baas.io) 이동
@@ -1191,7 +1284,26 @@ BaasioMessage의 setMessage를 이용하여 iOS APNS 전송 규격을 맞춰 줍
 >8. <b><CHECK!!></b>"/devices/\*" Update, Delete 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices/\*")
 >9. 데이터브라우저 > Role 선택 > default 선택 > Permission 탭 선택
 >10. <b><CHECK!!></b>설정된 Role이 "/device" Create와 "/devices/\*" Update, Delete를 포함하고 있는지 확인(v0.8.1 이전 버전은 "/pushes/devices", "/pushes/devices/\*")
+>11. <b><CHECK!!></b>프로젝트의 AndroidMenifest.xml 파일을 열어 아래와 같이 package 명이 제대로 들어가 있는지 확인합니다.
 >
+		<permission
+       		android:name="{package명}.permission.C2D_MESSAGE"
+	        android:protectionLevel="signature" /> 
+		...
+		<receiver
+            android:name="{package명}.gcm.GCMRedirectedBroadcastReceiver"
+            android:permission="com.google.android.c2dm.permission.SEND" >
+            <intent-filter>
+                <!-- Receives the actual messages. -->
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+                <!-- Receives the registration id. -->
+                <action android:name="com.google.android.c2dm.intent.REGISTRATION" />
+                <category android:name="{package명}" />
+            </intent-filter>
+        </receiver>
+		...
+		<service android:name="{package명}.gcm.GCMIntentService" />
+> 
 ><주> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
 
 <br>

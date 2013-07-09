@@ -16,7 +16,7 @@ android 개발자 여러분의 참여를 환영합니다.
 <br>
 
 
-## <a id="100"><b>새로운 프로젝트 생성하기</b></a>
+## <b>새로운 프로젝트 생성하기</b>
 
 baas.io를 이용하여 개발할 App의 프로젝트를 생성합니다.
 
@@ -30,11 +30,11 @@ baas.io를 이용하여 개발할 App의 프로젝트를 생성합니다.
 
 <br>
 
-## <a id="200">baas.io Android SDK와 연동하기</a>
+## baas.io Android SDK와 연동하기
 
 앞에서 생성한 프로젝트와 baas.io Android SDK를 연동합니다. Import하는 방법은 jar 라이브러리로 Import하는 방법과 Project로 Import하는 방법이 있습니다.
 
-### <a id="300"><b>> Jar 라이브러리로 Import</b></a>
+### <b>> Jar 라이브러리로 Import</b>
 
 jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적으로 Build Path를 설정해 주어야 합니다. 이전 버전은 "Step 3. Build path 설정"을 하지 않아도 됩니다.
 
@@ -67,7 +67,7 @@ jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적�
 - slf4j-android-1.6.1-RC1.jar
 	- 로그를 위한 모듈입니다.
 
-### <a id="400"><b>> Project로 Import</b></a>
+### <b>> Project로 Import</b>
 
 Project로 Import합니다. baas.io Android SDK와 연동하여 디버깅을 할 수 있습니다.
 
@@ -118,7 +118,7 @@ baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거�
 <br>
 
 
-## <a id="500"><b>기본 설정</b></a> ##
+## <b>기본 설정</b> ##
 baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필요합니다.
 
 기본적인 baas.io의 기본적인 데이터 서비스를 사용하기 위해서는 Android 앱의 전역 클래스인 Application를 상속받아 baas.io().init()을 호출하여 초기화해 줘야합니다. 또한, baas.io의 Push기능을 사용하기 위해서는 baas.io().setGcmEnabled()을 호출해줘야합니다.
@@ -127,7 +127,7 @@ baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필�
 
 추가 구현해야할 GCM 관련 모듈은 Android 개발자 사이트의 [Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 참고하시기 바랍니다.
 
-**<a id="600">초기화 및 종료 처리</a>**
+**초기화 및 종료 처리**
 
 앱의 Application클래스에서 Baas.io().init()을 호출하여 baas.io 계정과 애플리케이션 ID를 설정하여 baas.io기본 데이터 서비스를 이용할 수 있도록 설정합니다.
 
@@ -170,7 +170,7 @@ baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필�
 		...		
 	}
 
-**<a id="700">Push 기능 활성화</a>**
+**Push 기능 활성화**
 
 앞서 설명한 바와 같이 baas.io의 Push 기능을 이용하기 위해서는 GCM을 사용할 수 있도록 baas.io().setGCMEnabled()를 호출합니다. 이때, return 되는 AsyncTask는 앱이 종료될때 정상 종료될 수 있도록 cacel()을 호출하여 줍니다.
 

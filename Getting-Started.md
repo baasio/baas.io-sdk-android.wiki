@@ -39,7 +39,7 @@ baas.io를 이용하여 개발할 App의 프로젝트를 생성합니다.
 jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적으로 Build Path를 설정해 주어야 합니다. 이전 버전은 "Step 3. Build path 설정"을 하지 않아도 됩니다.
 
 ##### Step 1. 라이브러리 파일 다운로드
-1. 라이브러리 최신 버전은 [이 링크](https://baas.io/docs/sdk/android/baas.io-sdk-android-v0.8.2.zip)에서 다운로드 할 수 있습니다.
+1. 라이브러리 최신 버전은 [이 링크](https://github.com/baasio/baas.io-sdk-android/wiki/Version-History)에서 다운로드 할 수 있습니다.
 2. 다운로드 받은 zip파일을 원하는 위치에 압축해제합니다.
 	 
 ##### Step 2. 라이브러리 파일들을 프로젝트로 복사
@@ -73,13 +73,13 @@ Project로 Import합니다. baas.io Android SDK와 연동하여 디버깅을 할
 
 ##### Step 1. 소스 다운로드하기
 
-***- git clone***
+***- 방법1: git clone***
 
 baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거나 fork를 하셔서 자유롭게 이용하실 수 있습니다.
 
 	git clone https://github.com/baasio/baas.io-sdk-android.git
 
-***- 압축(Zip) 파일 다운로드***
+***- 방법2: 압축(Zip) 파일 다운로드***
 
 아래의 링크에서 zip파일을 다운로드 받아 원하는 위치에 압축해제 합니다.
 
@@ -99,7 +99,7 @@ baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거�
 
 ![<Import BaasioAndroid project>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/select_BaasioAndroid.png)
 
-<b>4.</b> "Project-Clean..."하여 Clean Build하면 Import가 완료됩니다.
+<b>4.</b> "Project-Clean..."하여 Clean Build하면 bin 폴더에 baasioandroid.jar 파일이 생성됩니다.
 
 ##### Step 3. 생성한 프로젝트와 연동
 
@@ -115,6 +115,17 @@ baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거�
 
 ![<Import>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Project_Selection.png)
 
+<b>4.</b> BaasioAndroid 프로젝트의 libs 폴더에서 jar 파일들을 복사하여, 새로 생성한 프로젝트의 libs 폴더에 복사합니다.
+
+![<Copy>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/BaasioAndroid-libs.png)
+
+jar 파일들을 복사
+ 
+
+![<Paste>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/NewProject-libs.png)
+
+복사한 jar 파일들을 붙여넣기
+
 <br>
 
 
@@ -123,15 +134,59 @@ baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필�
 
 기본적인 baas.io의 기본적인 데이터 서비스를 사용하기 위해서는 Android 앱의 전역 클래스인 Application를 상속받아 baas.io().init()을 호출하여 초기화해 줘야합니다. 또한, baas.io의 Push기능을 사용하기 위해서는 baas.io().setGcmEnabled()을 호출해줘야합니다.
 
-다만, Push를 이용하기 위해서는 GCM관련 모듈을 추가 구현해야합니다. Startup Project에는 기본적인 GCM(Google Cloud Messaging)관련 모듈이 최적화되어 적용되어 있으니, Startup Project를 이용하여 개발하실 것을 권장합니다.
+다만, Push를 이용하기 위해서는 GCM관련 모듈을 추가 구현해야합니다. Startup Project 또는 Sample Project에는 기본적인 GCM(Google Cloud Messaging)관련 모듈이 최적화되어 적용되어 있으니, 참고하여 개발하실 것을 권장합니다.
 
-추가 구현해야할 GCM 관련 모듈은 Android 개발자 사이트의 [Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 참고하시기 바랍니다.
+[Startup Project 다운로드](https://github.com/baasio/baas.io-startup-android/archive/master.zip)
 
-###초기화 및 종료 처리
+[Sample Project 다운로드](https://github.com/baasio/baas.io-sample-android/archive/master.zip)
 
-앱의 Application클래스에서 Baas.io().init()을 호출하여 baas.io 계정과 애플리케이션 ID를 설정하여 baas.io기본 데이터 서비스를 이용할 수 있도록 설정합니다.
+GCM에 대한 기타 자세한 내용은 Android 개발자 사이트의 [Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 참고하시기 바랍니다.
+
+### Step 1. BaasioConfig.java 생성
+
+원하시는 위치에 BaasioConfig.java를 생성합니다.
+(Android에 익숙하지 않으신 분들은 앱의 기본 패키지 경로에 생성하시길 권해드립니다.)
+
+BaasioConfig.java에는 baas.io를 이용하기 위한 기본 값들을 설정합니다.
+
+```PUT_YOUR_BAASIO_MEMBER_ID``` 부분을 baas.io ID로 바꿉니다. 아래 화면의 baas.io ID에 표시된 UUID 형태의 값을 넣어주시면 됩니다.(email 주소가 아닙니다.)
+
+```PUT_YOUR_APPLICATION_ID``` 부분을 baas.io에 생성한 백엔드앱의 아이디로 바꿉니다. 아래 화면의 Appliation ID에 표시된 UUID 형태의 값을 넣어주시면 됩니다.
+
+![<Paste>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Portal-Ids.png)
+
+<b>아래 코드를 복사하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
+
+	package {package명};
+
+	public class BaasioConfig {
+	    public static final String BAASIO_URL = "https://api.baas.io";
+	
+	    // baas.io member ID
+	    public static final String BAASIO_ID = "PUT_YOUR_BAASIO_MEMBER_ID";
+	
+	    // baas.io application ID
+	    public static final String APPLICATION_ID = "PUT_YOUR_APPLICATION_ID";
+	
+	    // GCM(google cloud messaging service) sender ID
+	    public static final String GCM_SENDER_ID = null;
+	
+	}
+
+### Step 2. BaasioApplication.java 생성
+
+원하시는 위치에 BaasioApplication.java를 생성합니다.
+(Android에 익숙하지 않으신 분들은 앱의 기본 패키지 경로에 생성하시길 권해드립니다.)
+
+BaasioApplication은 android.app.Application 클래스를 상속받습니다. 앱이 완전히 종료되었다가 실행될때 onCreate()의 코드가 수행되며, 완전히 종료될때는 onTerminate()의 코드가 수행됩니다.
+  
+#### 1. 초기화 및 종료 처리
+
+onCreate()에서 Baas.io().init()을 호출하여 baas.io 계정과 애플리케이션 ID를 설정하여 baas.io기본 데이터 서비스를 이용할 수 있도록 설정합니다.
 
 앱이 종료되는 시점인 Application.onDestroy()에서는 Baas.io().uninit()을 호출하여 정상 종료될 수 있도록 설정합니다.
+
+	package {package명};
 
 	import com.kth.baasio.Baas;
 	import com.kth.baasio.callback.BaasioDeviceCallback;
@@ -147,12 +202,14 @@ baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필�
 
 		@Override
     	public void onCreate() {
+			super.onCreate();
+
 			...
 			Baas.io().init(						//baas.io 초기화
 					this	
-					, "https://api.baas.io"		//baas.io의 api서버 주소 
-					, "baasioid"				//baas.io에 가입한 id
-					, "applicationid"			//baas.io에 생성한 애플리케이션 id
+					, BaasioConfig.BAASIO_URL		//baas.io의 api서버 주소 
+					, BaasioConfig.BAASIO_ID				//baas.io에 가입한 id
+					, BaasioConfig.APPLICATION_ID			//baas.io에 생성한 애플리케이션 id
 				);
 			...
 		}
@@ -170,12 +227,74 @@ baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필�
 		...		
 	}
 
-###Push 기능 활성화
+#### 2. AndroidMenifest.xml 수정
 
-앞서 설명한 바와 같이 baas.io의 Push 기능을 이용하기 위해서는 GCM을 사용할 수 있도록 baas.io().setGCMEnabled()를 호출합니다. 이때, return 되는 AsyncTask는 앱이 종료될때 정상 종료될 수 있도록 cacel()을 호출하여 줍니다.
+AndroidMenifest.xml파일은 앱이 실행되는데 꼭 필요한 정보를 담고있는 파일입니다. 
 
-baas.io().setGcmEnabled()를 호출하면 UI Thread가 아닌 background에서 단말 등록을 시도합니다. 이때 결과는 BaasioDeviceCallback으로 전달됩니다.
+자세한 내용은 [AndroidMenifest.xml](http://developer.android.com/guide/topics/manifest/manifest-intro.html)페이지를 참고하시기 바랍니다.
 
+먼저, 생성된 BaasioApplication 클래스를 AndroidMenifest.xml의 <application> 태그에 등록합니다.
+
+그리고, 인터넷을 사용하기위해 퍼미션을 등록합니다. <b>아래 코드를 복사하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
+
+퍼미션에 대한 자세한 내용은 [Permissions](http://developer.android.com/guide/topics/security/permissions.html)을 참고하시기 바랍니다.
+
+	<uses-permission android:name="android.permission.INTERNET" />
+
+	<!--  전역 클래스 등록 -->
+	<application
+        android:name="{package명}.BaasioApplication"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name">
+		
+		...
+
+	</application>
+
+
+
+### Step 3. Push 기능 활성화
+
+<b>Push 기능을 이용하시지 않으시면 이 부분은 건너뛰셔도 됩니다.</b>
+
+앞서 설명한 바와 같이 baas.io의 Push 기능을 이용하기 위해서는 GCM을 사용할 수 있도록 기본적인 작업이 되어 있어야 합니다. 
+
+또한, Google API Key, Sender ID가 필요하며 발급 받는 방법은 아래 링크에 쉽게 설명되어 있으니 꼭 확인 바랍니다. 이 과정에서는 Google API Key와 Sender ID를 알고 계시는 것을 가정하겠습니다.
+
+[Google API Key, Sender ID]()
+
+##### 1. 백엔드앱의 설정에 Google API Key 등록
+
+[baas.io](https://baas.io)이동 > My page > 백엔드앱을 선택 > 설정 > 푸쉬인증서 관리에 Google API Key를 등록합니다.
+
+![<Google API Key 등록>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Portal-ApiKey.png) 
+
+##### 2. BaasioConfig.java 수정
+
+BaasioConfig.java에 ```GCM_SENDER_ID```를 Sender ID로 설정합니다.
+
+	public class BaasioConfig {
+	    public static final String BAASIO_URL = "https://api.baas.io";
+	
+	    // baas.io member ID
+	    public static final String BAASIO_ID = "PUT_YOUR_BAASIO_MEMBER_ID";
+	
+	    // baas.io application ID
+	    public static final String APPLICATION_ID = "PUT_YOUR_APPLICATION_ID";
+	
+	    // GCM(google cloud messaging service) sender ID
+	    public static final String GCM_SENDER_ID = "PUT_YOUR_GCM_SENDER_ID";
+	
+	}
+
+##### 3. BaasioApplication.java 수정
+
+BaasioApplication의 onCreate()에서 Baas.io().init()을 호출해 준 후에 Baas.io().setGCMEnabled()를 호출합니다. 이때, 리턴되는 AsyncTask는 앱이 종료될때 정상 종료될 수 있도록 onTerminate()에서 cancel()을 호출하여 줍니다.
+
+baas.io().setGcmEnabled()를 호출하면 Main UI Thread가 아닌 background에서 단말 등록을 시도합니다. 이때 결과는 BaasioDeviceCallback으로 전달됩니다.
+
+***<b>※ 최초 실행시에는 setGcmEnabled()가 null을 리턴합니다.</b>***
+> 최초 실행할때는 setGcmEnabled()가 호출되면 null을 리턴하며, 이는 정상 동작입니다. 이때 Sender ID를 GCM 서버에 등록하는 과정이 이루어지며, 등록이 완료되면 자동으로 GCM이 활성화 됩니다.
 
 	import com.kth.baasio.Baas;
 	import com.kth.baasio.callback.BaasioDeviceCallback;
@@ -228,41 +347,208 @@ baas.io().setGcmEnabled()를 호출하면 UI Thread가 아닌 background에서 �
 		...
 	}
 
-**AndroidMenifest.xml**
+##### 4. GCMIntentService.java 구현
 
-AndroidMenifest.xml파일은 앱이 실행되는데 꼭 필요한 정보를 담고 있는 파일입니다. 
+GCMIntentService.java는 GCM에서 보내주는 각종 메시지를 처리하는 역할을 하며, onMessage()에서 해당 메시지를 이용하여 Notification Bar에서 메시지를 보여주는 등의 처리를 할 수 있습니다.
 
-자세한 내용은 [AndroidMenifest.xml](http://developer.android.com/guide/topics/manifest/manifest-intro.html)페이지를 참고하시기 바랍니다.
+먼저, 앱의 기본 package 경로에 gcm이라는 path를 생성합니다. 예를 들어, 기본 package 경로가 com.example.app 이라면, com.example.app.gcm 경로를 생성합니다.
 
-baas.io Android SDK를 이용하기 위해서는, Android 앱의 AndroidMenifest.xml파일에 몇가지 퍼미션과 클래스 등록을 해주어야 합니다.
+생성한 경로에 GCMIntentService.java를 생성하여 아래의 코드를 붙여넣기 하고, <b>{package명} 부분을 기본 package 경로로 바꿔줍니다.</b>
 
-***퍼미션 설정하기***
+붙여넣기 한 코드는 기본적으로 Notification Bar에 메시지를 보여주도록 처리하고 있습니다. 이를 수정하려면 onMessage()를 수정하면 됩니다.
 
-퍼미션을 설정하기에 앞서 기본적인 퍼미션에 대한 지식이 필요합니다. 자세한 내용은 [Permissions](http://developer.android.com/guide/topics/security/permissions.html)을 참고하시기 바랍니다.
-
-baas.io는 인터넷 통신을 이용하여 서버와 접속합니다. 따라서, android.permission.INTERNET 퍼미션을 설정해야 합니다.
-
-	<uses-permission android:name="android.permission.INTERNET" />
+	/*
+	 * Copyright 2012 Google Inc.
+	 *
+	 * Licensed under the Apache License, Version 2.0 (the "License");
+	 * you may not use this file except in compliance with the License.
+	 * You may obtain a copy of the License at
+	 *
+	 *      http://www.apache.org/licenses/LICENSE-2.0
+	 *
+	 * Unless required by applicable law or agreed to in writing, software
+	 * distributed under the License is distributed on an "AS IS" BASIS,
+	 * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+	 * See the License for the specific language governing permissions and
+	 * limitations under the License.
+	 */
 	
-Push를 이용하기 위해 퍼미션을 설정합니다.
+	package {package명}.gcm;
+		
+	import com.google.android.gcm.GCMBaseIntentService;
+	import com.kth.baasio.entity.push.BaasioPayload;
+	import com.kth.baasio.entity.push.BaasioPush;
+	import com.kth.baasio.exception.BaasioException;
+	import {package명}.BaasioConfig;
+	import {package명}.R;
+	import {package명}.MainActivity;
+	import com.kth.baasio.utils.JsonUtils;
+	import com.kth.baasio.utils.ObjectUtils;
+	
+	import android.app.Notification;
+	import android.app.NotificationManager;
+	import android.app.PendingIntent;
+	import android.content.Context;
+	import android.content.Intent;
+	import android.support.v4.app.NotificationCompat;
+	
+	import java.util.Random;
+	
+	/**
+	 * {@link android.app.IntentService} responsible for handling GCM messages.
+	 */
+	public class GCMIntentService extends GCMBaseIntentService {
+	
+	    private static final String TAG = LogUtils.makeLogTag("GCM");
+	
+	    public GCMIntentService() {
+	        super(BaasioConfig.GCM_SENDER_ID);
+	    }
+	
+	    @Override
+	    protected void onRegistered(Context context, String regId) {
+	        LogUtils.LOGI(TAG, "Device registered: regId=" + regId);
+	
+	        try {
+	            BaasioPush.register(context, regId);
+	        } catch (BaasioException e) {
+	            // TODO Auto-generated catch block
+	            e.printStackTrace();
+	        }
+	    }
+	
+	    @Override
+	    protected void onUnregistered(Context context, String regId) {
+	        LogUtils.LOGI(TAG, "Device unregistered");
+	
+	        try {
+	            BaasioPush.unregister(context);
+	        } catch (BaasioException e) {
+	            // TODO Auto-generated catch block
+	            e.printStackTrace();
+	        }
+	    }
+	
+	    @Override
+	    protected void onMessage(Context context, Intent intent) {
+	        String announcement = intent.getStringExtra("message");
+	        if (announcement != null) {
+	            generateNotification(context, announcement);
+	            return;
+	        }
+	    }
+	
+	    /**
+	     * Issues a notification to inform the user that server has sent a message.
+	     */
+	    private static void generateNotification(Context context, String message) {
+	        BaasioPayload msg = JsonUtils.parse(message, BaasioPayload.class);
+	        if (ObjectUtils.isEmpty(msg)) {
+	            return;
+	        }
+	
+	        String alert = "";
+	        if (!ObjectUtils.isEmpty(msg.getAlert())) {
+	            alert = msg.getAlert().replace("\\r\\n", "\n");
+	        }
+	
+	        int icon = R.drawable.ic_launcher;
+	        long when = System.currentTimeMillis();
+	        NotificationManager notificationManager = (NotificationManager)context
+	                .getSystemService(Context.NOTIFICATION_SERVICE);
+	
+	        Intent notificationIntent = new Intent(context, MainActivity.class);
+	        // set intent so it does not start a new activity
+	        notificationIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP
+	                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+	        PendingIntent intent = PendingIntent.getActivity(context, 0, notificationIntent, 0);
+	
+	        Notification notification = new NotificationCompat.Builder(context).setWhen(when)
+	                .setSmallIcon(icon).setContentTitle(context.getString(R.string.app_name))
+	                .setContentText(alert).setContentIntent(intent).setTicker(alert)
+	                .setAutoCancel(true).getNotification();
+	
+	        notificationManager.notify(0, notification);
+	    }
+	
+	    @Override
+	    public void onError(Context context, String errorId) {
+	        LogUtils.LOGE(TAG, "Received error: " + errorId);
+	    }
+	
+	    @Override
+	    protected boolean onRecoverableError(Context context, String errorId) {
+	        // log message
+	        LogUtils.LOGW(TAG, "Received recoverable error: " + errorId);
+	        return super.onRecoverableError(context, errorId);
+	    }
+	}
+
+
+
+##### 5. GCMRedirectedBroadcastReceiver.java 구현
+
+GCMRedirectedBroadcastReceiver.java는 GCMIntentService가 메시지를 받을 수 있도록 전달해주는 역할을 합니다.
+
+앞서 생성한 gcm 위치에 GCMRedirectedBroadcastReceiver.java를 생성하여 아래의 코드를 붙여넣기 하고, <b>{package명} 부분을 기본 package 경로로 바꿔줍니다.</b>
+
+	/*
+	 * Copyright 2012 Google Inc.
+	 *
+	 * Licensed under the Apache License, Version 2.0 (the "License");
+	 * you may not use this file except in compliance with the License.
+	 * You may obtain a copy of the License at
+	 *
+	 *      http://www.apache.org/licenses/LICENSE-2.0
+	 *
+	 * Unless required by applicable law or agreed to in writing, software
+	 * distributed under the License is distributed on an "AS IS" BASIS,
+	 * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+	 * See the License for the specific language governing permissions and
+	 * limitations under the License.
+	 */
+	
+	package {package명}.gcm;
+	
+	import com.google.android.gcm.GCMBroadcastReceiver;
+	
+	import android.content.Context;
+	
+	/**
+	 * @author trevorjohns@google.com (Trevor Johns)
+	 */
+	public class GCMRedirectedBroadcastReceiver extends GCMBroadcastReceiver {
+	
+	    /**
+	     * Gets the class name of the intent service that will handle GCM messages.
+	     * Used to override class name, so that GCMIntentService can live in a
+	     * subpackage.
+	     */
+	    @Override
+	    protected String getGCMIntentServiceClassName(Context context) {
+	        return GCMIntentService.class.getCanonicalName();
+	    }
+	}
+
+
+##### 6. AndroidMenifest.xml 수정
+
+Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정합니다. <b>아래 코드를 복사하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
 
 	<permission
         android:name="{package명}.permission.C2D_MESSAGE"
         android:protectionLevel="signature" />
     <uses-permission android:name="{package명}.permission.C2D_MESSAGE" />
     
+	<uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
     <uses-permission android:name="android.permission.GET_ACCOUNTS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.USE_CREDENTIALS" />
 
-***클래스 등록***
-
-baas.io를 초기화 해주기 위해 Application 클래스를 상속받은 클래스를 application에 클래스로 등록해 줍니다. 또한 Push 서비스를 이용하신다면 GCM관련 모듈도 등록해 줍니다.
-
 	<!--  전역 클래스 등록 -->
 	<application
-        android:name=".BaasioApplication"
+        android:name="{package명}.BaasioApplication"
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name">
 	
@@ -308,7 +594,8 @@ baas.io를 초기화 해주기 위해 Application 클래스를 상속받은 클�
 >4. <b><CHECK!!></b> Android API KEY 등록되었는지 확인
 >5. <b><CHECK!!></b> 푸시 사용 설정이 사용함인지 확인
 >6. 데이터브라우저 > Role 선택 > guest 선택 > Permission 탭 선택
->7. <b><CHECK!!></b>"/devices" Create 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices")
+>7. <b><CHECK!!></b>"/devices" Create 체크됨 확인(v
+>.1 이전 버전은 "/pushes/devices")
 >8. <b><CHECK!!></b>"/devices/\*" Update, Delete 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices/\*")
 >9. 데이터브라우저 > Role 선택 > default 선택 > Permission 탭 선택
 >10. <b><CHECK!!></b>설정된 Role이 "/device" Create와 "/devices/\*" Update, Delete를 포함하고 있는지 확인(v0.8.1 이전 버전은 "/pushes/devices", "/pushes/devices/\*")

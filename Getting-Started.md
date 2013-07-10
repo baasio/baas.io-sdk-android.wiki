@@ -145,17 +145,9 @@ GCM에 대한 기타 자세한 내용은 Android 개발자 사이트의 [Google 
 ### Step 1. BaasioConfig.java 생성
 
 원하시는 위치에 BaasioConfig.java를 생성합니다.
-(Android에 익숙하지 않으신 분들은 앱의 기본 패키지 경로에 생성하시길 권해드립니다.)
+(Android 개발에 익숙하지 않으신 분들은 앱의 기본 패키지 경로에 생성하시길 권해드립니다.)
 
-BaasioConfig.java에는 baas.io를 이용하기 위한 기본 값들을 설정합니다.
-
-```PUT_YOUR_BAASIO_MEMBER_ID``` 부분을 baas.io ID로 바꿉니다. 아래 화면의 baas.io ID에 표시된 UUID 형태의 값을 넣어주시면 됩니다.(email 주소가 아닙니다.)
-
-```PUT_YOUR_APPLICATION_ID``` 부분을 baas.io에 생성한 백엔드앱의 아이디로 바꿉니다. 아래 화면의 Appliation ID에 표시된 UUID 형태의 값을 넣어주시면 됩니다.
-
-![<Paste>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Portal-Ids.png)
-
-<b>아래 코드를 복사하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
+BaasioConfig.java에는 baas.io를 이용하기 위한 기본 값들을 설정합니다. 아래 코드를 참고하시고, <b>복사하여 붙여넣기하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
 
 	package {package명};
 
@@ -172,6 +164,14 @@ BaasioConfig.java에는 baas.io를 이용하기 위한 기본 값들을 설정�
 	    public static final String GCM_SENDER_ID = null;
 	
 	}
+
+```PUT_YOUR_BAASIO_MEMBER_ID``` 부분을 baas.io ID로 바꿉니다. 아래 화면의 baas.io ID에 표시된 UUID 형태의 값을 넣어주시면 됩니다.(email 주소가 아닙니다.)
+
+```PUT_YOUR_APPLICATION_ID``` 부분을 baas.io에 생성한 백엔드앱의 아이디로 바꿉니다. 아래 화면의 Appliation ID에 표시된 UUID 형태의 값을 넣어주시면 됩니다.
+
+![<ID수정>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Portal-Ids.png)
+
+
 
 ### Step 2. BaasioApplication.java 생성
 

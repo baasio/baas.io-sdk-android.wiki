@@ -186,6 +186,8 @@ onCreate()에서 Baas.io().init()을 호출하여 baas.io 계정과 애플리케
 
 앱이 종료되는 시점인 Application.onDestroy()에서는 Baas.io().uninit()을 호출하여 정상 종료될 수 있도록 설정합니다.
 
+<b>아래 코드를 복사하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
+
 	package {package명};
 
 	import com.kth.baasio.Baas;
@@ -271,7 +273,11 @@ AndroidMenifest.xml파일은 앱이 실행되는데 꼭 필요한 정보를 담�
 
 ##### 2. BaasioConfig.java 수정
 
-BaasioConfig.java에 ```GCM_SENDER_ID```를 Sender ID로 설정합니다.
+BaasioConfig.java에 ```GCM_SENDER_ID```를 Google API Key를 발급받을 때 받은 Sender ID(Project ID)로 설정합니다.
+
+<b>아래 코드를 복사하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
+
+	package {package명};
 
 	public class BaasioConfig {
 	    public static final String BAASIO_URL = "https://api.baas.io";
@@ -293,8 +299,12 @@ BaasioApplication의 onCreate()에서 Baas.io().init()을 호출해 준 후에 B
 
 baas.io().setGcmEnabled()를 호출하면 Main UI Thread가 아닌 background에서 단말 등록을 시도합니다. 이때 결과는 BaasioDeviceCallback으로 전달됩니다.
 
+<b>아래 코드를 복사하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
+
 ***<b>※ 최초 실행시에는 setGcmEnabled()가 null을 리턴합니다.</b>***
 > 최초 실행할때는 setGcmEnabled()가 호출되면 null을 리턴하며, 이는 정상 동작입니다. 이때 Sender ID를 GCM 서버에 등록하는 과정이 이루어지며, 등록이 완료되면 자동으로 GCM이 활성화 됩니다.
+
+	package {package명};
 
 	import com.kth.baasio.Baas;
 	import com.kth.baasio.callback.BaasioDeviceCallback;
@@ -585,6 +595,15 @@ Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정
         <service android:name="{package명}.gcm.GCMIntentService" />
 	</application>
 
+##### 7. 푸쉬 확인해보기
+
+[baas.io](https://baas.io)이동 > My page > 백엔드앱을 선택 > 푸시관리 > 푸시발송에서 내용을 입력하고 메시지를 보내보세요.
+
+![<Push 발송>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Portal-SendPush.png) 
+
+테스트하시는 단말로 메시지가 도착하셨나요? 축하드립니다.!!! 
+
+
 ***<b>※ 잘 안되시나요? Push가 정상 설정되었는지 확인하세요.</b>***
 >Push를 활성화를 하시면, 정상적으로 동작시키기 위해 아래 체크리스트를 확인 바랍니다.
 >
@@ -620,6 +639,15 @@ Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정
 		<service android:name="{package명}.gcm.GCMIntentService" />
 > 
 ><주> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
+
+
+## <b>축하드립니다.!!</b>
+
+이제 모든 설정이 끝났습니다. 이제 baas.io Android SDK를 좀더 자세히 알아 볼까요?
+
+아래 링크를 누르시면 SDK 가이드로 이동됩니다.
+
+<b>[SDK Guide 보기](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide)</b>
 
 
 <br>

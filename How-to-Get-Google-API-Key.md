@@ -20,7 +20,7 @@ Google 계정을 만듭니다. 이미 있으시다면 있는 것을 사용하실
 
 		https://code.google.com/apis/console/#project:4815162342
 
-4. 여기에서 #project: 다음에 표시되는 숫자가 GCM Sender ID 입니다.
+4. 여기에서 #project: 다음에 표시되는 숫자가 GCM Sender ID 입니다. 여기서는 4815162342가 GCM Sender ID입니다.
 
 ### Step 3. GCM Service를 활성화합니다.
 

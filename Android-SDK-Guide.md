@@ -1244,15 +1244,16 @@ BaasioMessage의 setMessage를 이용하여 iOS APNS 전송 규격을 맞춰 줍
 
 ***<b>※ 잘 안되시나요? Push가 정상 설정되었는지 확인하세요.</b>***
 >Push를 활성화를 하시면, 정상적으로 동작시키기 위해 아래 체크리스트를 확인 바랍니다.
->
->1. [baas.io 사이트](http://baas.io) 이동
->2. 로그인 > My page 이동> Application 선택
->3. 설정 > 푸시인증서 관리 
->4. <b><CHECK!!></b> Android API KEY 등록되었는지 확인
->5. <b><CHECK!!></b> 푸시 사용 설정이 사용함인지 확인
->6. 데이터브라우저 > Role 선택 > guest 선택 > Permission 탭 선택
->7. <b><CHECK!!></b>"/devices" Create 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices")
->8. <b><CHECK!!></b>"/devices/\*" Update, Delete 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices/\*")
+
+>1. <b><CHECK!!></b> Google Play가 설치된 실제 안드로이드 단말에서 테스트하셔야합니다.
+>2. [baas.io 사이트](http://baas.io) 이동
+>3. 로그인 > My page 이동> Application 선택
+>4. 설정 > 푸시인증서 관리 
+>5. <b><CHECK!!></b> Android API KEY 등록되었는지 확인
+>6. <b><CHECK!!></b> 푸시 사용 설정이 사용함인지 확인
+>7. 데이터브라우저 > Role 선택 > guest 선택 > Permission 탭 선택
+>8. <b><CHECK!!></b>"/devices" Create 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices")
+>9. <b><CHECK!!></b>"/devices/\*" Update, Delete 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices/\*")
 >9. 데이터브라우저 > Role 선택 > default 선택 > Permission 탭 선택
 >10. <b><CHECK!!></b>설정된 Role이 "/device" Create와 "/devices/\*" Update, Delete를 포함하고 있는지 확인(v0.8.1 이전 버전은 "/pushes/devices", "/pushes/devices/\*")
 >11. <b><CHECK!!></b>프로젝트의 AndroidMenifest.xml 파일을 열어 아래와 같이 package 명이 제대로 들어가 있는지 확인합니다.
@@ -1275,7 +1276,7 @@ BaasioMessage의 setMessage를 이용하여 iOS APNS 전송 규격을 맞춰 줍
 		...
 		<service android:name="{package명}.gcm.GCMIntentService" />
 > 
-><주> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
+><b><주></b> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
 
 <br>
 

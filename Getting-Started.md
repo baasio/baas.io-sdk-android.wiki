@@ -599,23 +599,24 @@ Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정
 
 [baas.io](https://baas.io)이동 > My page > 백엔드앱을 선택 > 푸시관리 > 푸시발송에서 내용을 입력하고 메시지를 보내보세요.
 
+테스트 하실 때에는 Google Play가 설치된 실제 안드로이드 단말에서 테스트 바랍니다. 특히, 에뮬레이터는 메시지를 받을 수 없습니다.
+
 ![<Push 발송>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Portal-SendPush.png) 
 
 테스트하시는 단말로 메시지가 도착하셨나요? 축하드립니다.!!! 
 
-
 ***<b>※ 잘 안되시나요? Push가 정상 설정되었는지 확인하세요.</b>***
 >Push를 활성화를 하시면, 정상적으로 동작시키기 위해 아래 체크리스트를 확인 바랍니다.
->
->1. [baas.io 사이트](http://baas.io) 이동
->2. 로그인 > My page 이동> Application 선택
->3. 설정 > 푸시인증서 관리 
->4. <b><CHECK!!></b> Android API KEY 등록되었는지 확인
->5. <b><CHECK!!></b> 푸시 사용 설정이 사용함인지 확인
->6. 데이터브라우저 > Role 선택 > guest 선택 > Permission 탭 선택
->7. <b><CHECK!!></b>"/devices" Create 체크됨 확인(v
->.1 이전 버전은 "/pushes/devices")
->8. <b><CHECK!!></b>"/devices/\*" Update, Delete 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices/\*")
+
+>1. <b><CHECK!!></b> Google Play가 설치된 실제 안드로이드 단말에서 테스트하셔야합니다.
+>2. [baas.io 사이트](http://baas.io) 이동
+>3. 로그인 > My page 이동> Application 선택
+>4. 설정 > 푸시인증서 관리 
+>5. <b><CHECK!!></b> Android API KEY 등록되었는지 확인
+>6. <b><CHECK!!></b> 푸시 사용 설정이 사용함인지 확인
+>7. 데이터브라우저 > Role 선택 > guest 선택 > Permission 탭 선택
+>8. <b><CHECK!!></b>"/devices" Create 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices")
+>9. <b><CHECK!!></b>"/devices/\*" Update, Delete 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices/\*")
 >9. 데이터브라우저 > Role 선택 > default 선택 > Permission 탭 선택
 >10. <b><CHECK!!></b>설정된 Role이 "/device" Create와 "/devices/\*" Update, Delete를 포함하고 있는지 확인(v0.8.1 이전 버전은 "/pushes/devices", "/pushes/devices/\*")
 >11. <b><CHECK!!></b>프로젝트의 AndroidMenifest.xml 파일을 열어 아래와 같이 package 명이 제대로 들어가 있는지 확인합니다.
@@ -638,7 +639,7 @@ Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정
 		...
 		<service android:name="{package명}.gcm.GCMIntentService" />
 > 
-><주> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
+><b><주></b> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
 
 
 ## <b>축하드립니다.!!</b>

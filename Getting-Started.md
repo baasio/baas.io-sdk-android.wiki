@@ -263,7 +263,7 @@ AndroidMenifest.xml파일은 앱이 실행되는데 꼭 필요한 정보를 담�
 
 또한, Google API Key, Sender ID가 필요하며 발급 받는 방법은 아래 링크에 쉽게 설명되어 있으니 꼭 확인 바랍니다. 이 과정에서는 Google API Key와 Sender ID를 알고 계시는 것을 가정하겠습니다.
 
-[Google API Key, Sender ID]()
+[Google API Key 발급하기](https://github.com/baasio/baas.io-sdk-android/wiki/How-to-Get-Google-API-Key)
 
 ##### 1. 백엔드앱의 설정에 Google API Key 등록
 

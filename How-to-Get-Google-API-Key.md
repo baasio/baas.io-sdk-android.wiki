@@ -50,4 +50,4 @@ Google 계정을 만듭니다. 이미 있으시다면 있는 것을 사용하실
 
 아래 링크를 클릭하시면 Push 서비스를 활성화하기 위한 가이드로 이동합니다.
 
-[Push 기능 활성화하기](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#push--)  
+[Push 기능 활성화하기](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#step-3-push--)  

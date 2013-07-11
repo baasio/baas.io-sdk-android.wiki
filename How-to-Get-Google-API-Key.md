@@ -3,11 +3,11 @@ baas.io는 GCM(Google Cloud Messaging)을 이용하여 Push 서비스를 제공�
 
 더 자세한 설명은 [Getting Started with GCM](http://developer.android.com/google/gcm/gs.html)을 참고 바랍니다. 
 
-## Step 1. Google 계정 만들기
+### Step 1. Google 계정 만들기
 
 Google 계정을 만듭니다. 이미 있으시다면 있는 것을 사용하실 수 있습니다.
 
-## Step 2. Google API Project 생성하여 GCM Sender ID를 얻습니다.
+### Step 2. Google API Project 생성하여 GCM Sender ID를 얻습니다.
 
 1. [Google APIs Console Page](https://code.google.com/apis/console) 페이지로 이동합니다.
 2. 생성된 API Project가 없다면 아래의 화면이 보일 것입니다.
@@ -22,13 +22,13 @@ Google 계정을 만듭니다. 이미 있으시다면 있는 것을 사용하실
 
 4. 여기에서 #project: 다음에 표시되는 숫자가 GCM Sender ID 입니다.
 
-## Step 3. GCM Service를 활성화합니다.
+### Step 3. GCM Service를 활성화합니다.
 
 1. [Google APIs Console Page](https://code.google.com/apis/console) 페이지에서 Services를 선택합니다.
 2. Google Cloud Messaging for Android를 ON으로 설정하여 활성화시킵니다.
 3. 약관을 확인하여, 승인을 합니다.
 
-## Step 4. Google API Key를 생성하여 얻어냅니다.
+### Step 4. Google API Key를 생성하여 얻어냅니다.
 
 1. [Google APIs Console Page](https://code.google.com/apis/console) 페이지에서 API Access를 선택합니다. 그러면 아래와 같은 화면이 보여집니다.
 
@@ -43,6 +43,8 @@ Google 계정을 만듭니다. 이미 있으시다면 있는 것을 사용하실
 	![<GCM Api Key>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/gcm-api-key.png)
 
 	※ Key를 변경할 필요가 있으시면 Generate new key를 선택하여 새로운 키를 발급 받으실 수 있습니다. 새로운 키를 발급받으시면 이전 키는 24시간까지는 활성화된 상태로 유지됩니다.
+
+<br>
 
 ## 축하합니다. 이제 Push 서비스를 이용해보세요!!
 

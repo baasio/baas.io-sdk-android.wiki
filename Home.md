@@ -43,6 +43,7 @@ baas.io에서 제공되는 Android SDK는 REST API에 익숙하지 않은 Androi
 - [Facebook Guide](https://github.com/baasio/baas.io-sdk-android/wiki/Facebook-Guide)
 	- Facebook 로그인을 통해 baas.io에 가입/로그인하는 방법을 설명하고 있습니다.
 - [Google API Key 발급 Guide](https://github.com/baasio/baas.io-sdk-android/wiki/How-to-Get-Google-API-Key)
+	- Google API Key를 발급받는 방법을 설명하고 있습니다. 
 - [Reference](https://baas.io/docs/ko/android/reference/)
 	- Javadoc으로 각 클래스와 매소드를 설명합니다.
 

@@ -1,4 +1,4 @@
-##### v0.8.3(예정) 
+##### v0.8.3(최신) [다운로드](http://baasio.github.com/baas.io-sdk-android/libraries/baas.io-sdk-android-v0.8.3.zip) 
 	- 로그인된 사용자 업데이트시 기능 개선
 	- connect/disconnect 기능 개선
 	- 비밀번호 리셋 기능 추가
@@ -8,7 +8,7 @@
 	- Spring for android 버전 교체(v1.0.0 => v1.0.1)
 	- HTTP 401 오류의 예외처리 개선
  
-##### v0.8.2(현재) [다운로드](http://baasio.github.com/baas.io-sdk-android/libraries/baas.io-sdk-android-v0.8.2.zip)
+##### v0.8.2 [다운로드](http://baasio.github.com/baas.io-sdk-android/libraries/baas.io-sdk-android-v0.8.2.zip)
     - 비밀번호 변경 및 초기화 제공
     - Push 단말 등록 개선
     - 파일 다운로드 기능 개선

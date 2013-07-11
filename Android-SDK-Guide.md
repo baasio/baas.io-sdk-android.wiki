@@ -1185,7 +1185,7 @@ BaasioMessage의 setMessage를 이용하여 iOS APNS 전송 규격을 맞춰 줍
 
 ***개별 발송***
 
-개별 전송은 최대 10개의 대상에게 발송할 수 있습니다.
+개별 전송은 최대 50개의 대상에게 발송할 수 있습니다.
 
 	BaasioMessage message = new BaasioMessage();
     message.setMessage(

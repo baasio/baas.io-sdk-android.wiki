@@ -1045,6 +1045,8 @@ baas.io의 Push 서비스를 이용하기 위해서는 setGcmEnabled()를 이용
 
 다만, Push를 이용하기 위해서는 GCM관련 모듈을 추가 구현해야합니다. Startup Project에는 기본적인 GCM(Google Cloud Messaging)관련 모듈이 최적화되어 적용되어 있으니, Startup Project를 이용하여 개발하실 것을 권장합니다.
 
+관련 자세한 내용은 Getting Started의 [Push 기능 활성화](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#step-3-push--)를 참고 바랍니다.
+
 Startup Project는 [다운로드 페이지](https://baas.io/docs/ko/android/download.html)에서 받으실 수 있습니다.
 
 또한, 추가 구현해야할 GCM 관련 모듈은 [Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 참고하시기 바랍니다. 

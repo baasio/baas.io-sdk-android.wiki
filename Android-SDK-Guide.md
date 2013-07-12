@@ -2,7 +2,7 @@
 
 본 가이드는 baas.io Android SDK의 구조와 사용방법, 그리고 SDK를 이용하여 baas.io의 서비스들을 이용하는 방법을 가이드 합니다.
 
-<b>[변경 이력](https://github.com/baasio/baas.io-sdk-android/wiki/Version-History)</b>
+<b>[SDK 변경이력 및 다운로드](https://github.com/baasio/baas.io-sdk-android/wiki/Version-History)</b>
 
 ## <b>※ 개발하기 전에 다시 한번 체크하기</b> ##
 
@@ -34,12 +34,12 @@ baas.io Android SDK는 아래와 같이 동기식(Sync), 비동기식(Async) 두
 		new BaasioCallback<BaasioEntity> {	//결과를 받을 Callback
 			@Override
 			public void onResponse(BaasioEntity response) {
-				//성공
+				// 성공
 				BaasioEntity savedEntity = response;
 			}
 			@Override
 			public void onException(BaasioException e) {
-				//실패
+				// 실패
 			}
 		});
 
@@ -63,26 +63,26 @@ BaasioUser클래스는 Users collection으로 관리되며, Users collection으�
 가입을 하기 위해서는 ID(username)와 비밀번호(password)가 필요합니다. 추가로 이름(name), 이메일(email) 정보를 넣을 수 있습니다.
 
 	BaasioUser.signUpInBackground(
-			username				//ID(username)
-			, name					//이름
-			, email					//이메일
-			, password				//비밀번호
+			username				// ID(username)
+			, name					// 이름
+			, email					// 이메일
+			, password				// 비밀번호
 			, new BaasioSignUpCallback() {
 	
 	            @Override
 	            public void onException(BaasioException e) {
 	                if (e.getErrorCode() == 913) {
-                        //이미 가입된 사용자
+                        // 이미 가입된 사용자
                         return;
                     }
 	
-	                //기타 오류
+	                // 기타 오류
 	            }
 	
 	            @Override
 	            public void onResponse(BaasioUser response) {
 	                if (response != null) {
-	                    //가입 성공
+	                    String name = response.getUsername(); // ID(Username)
 	                }
 	            }
 	        });
@@ -91,9 +91,11 @@ BaasioUser클래스는 Users collection으로 관리되며, Users collection으�
 
 Facebook으로 가입을 하기 위해서는 먼저 Facebook의 Access token이 필요합니다. 
 
-Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http://developers.facebook.com/android/)를 참고하시기 바랍니다. 
+자세한 내용은 [Facebook 가이드](https://github.com/baasio/baas.io-sdk-android/wiki/Facebook-Guide)를 참고 바랍니다.
 
-[다운로드 페이지](https://baas.io/docs/ko/android/download.html)에 있는 Sample Project를 참고하셔도 좋습니다.
+이미 구현되어 있는 [Sample Project](https://github.com/baasio/baas.io-sample-android)를 참고하셔도 좋습니다.
+
+[Sample Project 바로 다운로드하기](https://github.com/baasio/baas.io-sample-android/archive/master.zip)
 
 	BaasioUser.signUpViaFacebookInBackground(
 				mContext
@@ -102,13 +104,14 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
 
                     @Override
                     public void onException(BaasioException e) {
-                        //실패
+                        // 실패
                     }
 
                     @Override
                     public void onResponse(BaasioUser response) {
                         if(response != null) {
-							//성공
+							// 성공
+							String name = response.getUsername(); // ID(Username)
 						}
                     }
                 });
@@ -132,7 +135,8 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
             @Override
             public void onResponse(BaasioUser response) {
                 if (response != null) {
-                    //성공
+                    // 성공
+					String name = response.getUsername(); // ID(Username)
                 }
             }
         });
@@ -151,7 +155,7 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
 	            public void onException(BaasioException e) {
 	                if (e.getStatusCode() != null) {
 	                    if (e.getErrorCode() == 201) {
-	                        //username(ID) 또는 비밀번호 오류
+	                        // username(ID) 또는 비밀번호 오류
 	                        return;
 	                    }
 	                }
@@ -163,6 +167,7 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
 	            public void onResponse(BaasioUser response) {
 					if (response != null) {
 	                	// 로그인 성공
+						String name = response.getUsername(); // ID(Username)
 					}
 	            }
 	        });
@@ -176,13 +181,14 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
 
                 @Override
                 public void onException(BaasioException e) {
-                    //실패
+                    // 실패
                 }
 
                 @Override
                 public void onResponse(BaasioUser response) {
                     if(response != null) {
-						//성공
+						// 성공
+						String name = response.getUsername(); // ID(Username)
 					}
                 }
             });
@@ -232,7 +238,7 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
 
 ***비밀번호 초기화***
 
-비밀번호를 초기화 하는 방법은 두 가지 방법으로 제공합니다.
+비밀번호를 초기화 하는 방법은 두 가지 방법으로 제공합니다. 현재, 두 방법의 기능상의 차이는 없습니다. 다만, Url을 얻어 Browser로 이동하여 초기화하는 방법은, 초기화를 위한 웹페이지가 꾸며지지 않아 API를 직접 호출하여 초기화 하는 방법을 추천합니다.
 
 1. Url을 얻어 Browser를 통해 초기화
 
@@ -245,7 +251,7 @@ Facebook의 Access token을 얻는 방법은 [Facebook SDK 3.0 for Android](http
     	Intent intent = new Intent(Intent.ACTION_VIEW, uri);
     	startActivity(intent);
 
-2. API를 직접 호출하여 초기화
+2. API를 직접 호출하여 초기화(v0.8.3 이후 지원)
 	
 	API를 직접 호출하여 이메일을 바로 발송할 수도 있습니다.
 
@@ -275,7 +281,7 @@ baas.io Android SDK는 이 AccessToken을 내부에서 알아서 관리해주어
 AccessToken이 만료된 상태에서 API를 호출하면, BaasioException이 발생합니다.
 발생한 exception의 getStatusCode로 401이 내려옵니다. 또한, "com.kth.baasio.ACTION_UNAUTHORIZED"란 Action을 Broadcasting 합니다. 이를 이용하여 로그인 화면으로 유도할 수 있습니다.
 
-인증에 대한 자세한 내용은 개발가이드의 [인증 시스템](https://stage.baas.io/docs/ko/devguide/authentication.html)를 참고하시기 바랍니다.
+인증에 대한 자세한 내용은 개발가이드의 [인증 시스템](https://baas.io/docs/ko/devguide/authentication.html)를 참고하시기 바랍니다.
 
 <br>
 
@@ -302,6 +308,7 @@ AccessToken이 만료된 상태에서 API를 호출하면, BaasioException이 �
                 public void onResponse(BaasioGroup response) {
                     if (response != null) {
                         // 성공
+						String path = response.getPath(); // Group path
                     }
                 }
             });
@@ -324,6 +331,7 @@ AccessToken이 만료된 상태에서 API를 호출하면, BaasioException이 �
                 public void onResponse(BaasioGroup response) {
                     if (response != null) {
                         // 성공
+						String path = response.getPath(); // Group path
                     }
                 }
             });
@@ -346,6 +354,7 @@ AccessToken이 만료된 상태에서 API를 호출하면, BaasioException이 �
                 public void onResponse(BaasioGroup response) {
                     if (response != null) {
                         // 성공
+						String path = response.getPath(); // Group path
                     }
                 }
             });
@@ -393,6 +402,7 @@ AccessToken이 만료된 상태에서 API를 호출하면, BaasioException이 �
                 public void onResponse(BaasioUser response) {
                     if (response != null) {
                         // 성공
+						String username = response.getUsername(); // ID(Username)
                     }
                 }
             });
@@ -419,6 +429,7 @@ AccessToken이 만료된 상태에서 API를 호출하면, BaasioException이 �
                 public void onResponse(BaasioUser response) {
                     if (response != null) {
                         // 성공
+						String username = response.getUsername(); // ID(Username)
                     }
                 }
             });
@@ -442,6 +453,7 @@ baas.io는 데이터를 저장하고 조회하는 기능을 제공합니다. 커
 Entity를 저장(생성)합니다.
 
 	BaasioEntity entity = new BaasioEntity("friend");		// "friend" entity
+	entity.setProperty("custom_key", "custom_value");
 	entity.saveInBackground(
 		new BaasioCallback<BaasioEntity>() {
 
@@ -454,6 +466,7 @@ Entity를 저장(생성)합니다.
                 public void onResponse(BaasioEntity response) {
                     if (response != null) {
                         // 성공
+						String customKey = response.getProperty("custom_key").getTextValue();
                     }
                 }
             });
@@ -517,6 +530,7 @@ Entity를 수정합니다.
 
 	BaasioEntity entity = new BaasioEntity("friend");	// "friend" entity
 	entity.setUuid(uuid);								// Entity의 uuid
+	entity.setProperty("custom_key", "custom_value");
 	entity.updateInBackground(
 			new BaasioCallback<BaasioEntity>() {
 
@@ -529,6 +543,7 @@ Entity를 수정합니다.
                 public void onResponse(BaasioEntity response) {
                     if (response != null) {
                         // 성공
+						String customKey = response.getProperty("custom_key").getTextValue();
                     }
                 }
             });
@@ -635,8 +650,8 @@ Entity간에는 관계가 있을 수 있습니다. 예를 들어, A라는 게시
 연결된 관계를 해제합니다.(v0.8.1 부터 지원)
 
 	mPost.disconnectInBackground(		// 본글 Entity와 댓글 Entity의 연결 해제
-			"write_comment"			// 댓글 Entity
-			, comment
+			"write_comment"			// 관계 이름
+			, comment				// 댓글 Entity
 			, BaasioEntity.class	// 댓글 Entity의 Class
 			, new BaasioCallback<BaasioEntity>() {
 
@@ -726,7 +741,7 @@ Group에 속한 User를 검색할 수 있습니다. BaasioGroup 객체는 Group 
  	//댓글 검색
 	BaasioQuery query = new BaasioQuery();
 	query.setRelation(
-			mPost				// 게시	판글
+			mPost				// 게시판 글
 			, "write_comment");	// 관계 이름
 
 	query.queryInBackground(new BaasioQueryCallback() {
@@ -839,6 +854,9 @@ BaasioFile을 이용하여 파일을 업로드하거나 다운로드 할 수 있
                 @Override
                 public void onResponse(BaasioFile response) {
                     // 성공
+					String memo = response.getProperty("memo").getTextValue();
+					int intValue = response.getProperty("integer").getIntValue();
+					long longValue = response.getProperty("long").getLongValue();
                 }
 
                 @Override
@@ -905,6 +923,9 @@ BaasioFile을 이용하여 파일을 업로드하거나 다운로드 할 수 있
 		        public void onResponse(BaasioFile response) {
 		            if (response != null) {
 						// 성공
+						String memo = response.getProperty("memo").getTextValue();
+						int intValue = response.getProperty("integer").getIntValue();
+						long longValue = response.getProperty("long").getLongValue();
 					}
 				}
 		
@@ -952,6 +973,7 @@ BaasioFile을 이용하여 파일을 업로드하거나 다운로드 할 수 있
 		        public void onResponse(BaasioFile response) {
 		            if (response != null) {
 						// 성공
+						String memo = response.getProperty("memo").getTextValue();
 					}
 				}
 		
@@ -975,7 +997,10 @@ BaasioFile을 이용하여 파일을 업로드하거나 다운로드 할 수 있
 	
 	            @Override
 	            public void onResponse(BaasioFile response) {
-	                // 성공
+	                if (response != null) {
+						// 성공
+						String memo = response.getProperty("memo").getTextValue();
+					}
 	            }
 	
 	            @Override

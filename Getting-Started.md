@@ -34,6 +34,12 @@ baas.io를 이용하여 개발할 App의 프로젝트를 생성합니다.
 
 앞에서 생성한 프로젝트와 baas.io Android SDK를 연동합니다. Import하는 방법은 jar 라이브러리로 Import하는 방법과 Project로 Import하는 방법이 있습니다.
 
+Jar 라이브러리로 Import하면 쉽게 개발 환경을 구성할 수 있는 장점이 있습니다. 반면, Project로 Import하시면 디버깅하실 때에, SDK 소스까지 함께 디버깅할 수 있고 로그 정보도 쉽게 확인할 수 있다는 장점이 있습니다. 따라서, Project로 Import하는 방법은 Android 개발에 익숙하신 분들께 권해드립니다.
+
+***<b>※ Project로 Import하실 경우 주의점</b>***
+> Project로 Import하실때 주의하실 점은 빌드할 때 생성되는 BuildConfig.java의 DEBUG 값이 true로 기본설정 됩니다. DEBUG가 true로 설정되어 있으면, baas.io와 통신하는 모든 로그 정보가 Logcat으로 표시되니, 출시전에는 꼭 DEBUG를 false로 수정하시기 바랍니다.
+
+
 ### <b>> Jar 라이브러리로 Import</b>
 
 jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적으로 Build Path를 설정해 주어야 합니다. 이전 버전은 "Step 3. Build path 설정"을 하지 않아도 됩니다.

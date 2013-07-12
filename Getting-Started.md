@@ -648,7 +648,8 @@ Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정
 ><b><주></b> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
 
 
-## <b>[축하드립니다.!!](#Congraturation)</b>
+<a name="Congraturation"></a>
+## <b>축하드립니다.!!</b>
 
 이제 모든 설정이 끝났습니다. 이제 baas.io Android SDK를 좀더 자세히 알아 볼까요?
 

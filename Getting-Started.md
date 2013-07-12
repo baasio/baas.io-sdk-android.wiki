@@ -263,7 +263,7 @@ AndroidMenifest.xml파일은 앱이 실행되는데 꼭 필요한 정보를 담�
 
 ### Step 3. Push 기능 활성화
 
-<b>[Push 기능을 이용하시지 않으시면 이 부분은 건너뛰셔도 됩니다.](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#)</b>
+<b>[Push 기능을 이용하시지 않으시면 이 부분은 건너뛰셔도 됩니다.](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#Congraturation)</b>
 
 앞서 설명한 바와 같이 baas.io의 Push 기능을 이용하기 위해서는 GCM을 사용할 수 있도록 기본적인 작업이 되어 있어야 합니다. 
 
@@ -648,7 +648,7 @@ Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정
 ><b><주></b> Role관련부분은 [역할과 권한](https://baas.io/docs/ko/devguide/roles.html)을 참고 바랍니다.
 
 
-## <b>축하드립니다.!!</b>
+## <b>[축하드립니다.!!](#Congraturation)</b>
 
 이제 모든 설정이 끝났습니다. 이제 baas.io Android SDK를 좀더 자세히 알아 볼까요?
 

@@ -142,6 +142,7 @@ jar 파일들을 복사
 ##### Step 1. 라이브러리 파일 다운로드
 1. 라이브러리 최신 버전은 [이 링크](https://github.com/baasio/baas.io-sdk-android/wiki/Version-History)에서 다운로드 할 수 있습니다.
 2. 다운로드 받은 zip파일을 원하는 위치에 압축해제합니다.
+	
 ##### Step 2. 라이브러리 파일들을 프로젝트로 복사
 생성된 프로젝트에 libs 폴더를 생성하고 다운로드 받은 jar파일을 복사합니다.
 ![<Android Studio library copy>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/1.png)

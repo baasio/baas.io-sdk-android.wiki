@@ -6,7 +6,7 @@ baas.io Android SDK 는 오픈소스로 제공되고 있습니다. SDK 코드의
 android 개발자 여러분의 참여를 환영합니다.
 
 
-## <b>※ 개발하기 전에 다시 한번 체크하기</b>
+### <b>※ 개발하기 전에 다시 한번 체크하기</b>
 
 - baas.io에 가입이 필요합니다. [baas.io 가입 페이지](https://baas.io/signUp.html)에서 가입하실 수 있습니다.
 - Android ADT 및 SDK를 항상 최신으로 유지하는 것을 권장합니다. 개발툴은 ["Get the Android SDK"](http://developer.android.com/sdk/index.html)를 확인하시기 바랍니다.
@@ -20,11 +20,11 @@ android 개발자 여러분의 참여를 환영합니다.
 
 baas.io를 이용하여 개발할 App의 프로젝트를 생성합니다.
 
-<b>1.</b> "New-Android Application Project"를 선택하여 새로운 Project를 생성합니다.
+1. "New-Android Application Project"를 선택하여 새로운 Project를 생성합니다.
 
 ![<New android application project>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/New-Android_Application_Project.png)
 
-<b>2.</b> "New Android Application"에서 필요한 정보를 넣어 주고 "Finish"를 눌러 프로젝트를 생성합니다.
+2. "New Android Application"에서 필요한 정보를 넣어 주고 "Finish"를 눌러 프로젝트를 생성합니다.
 
 ![<New android application 다이얼로그>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/New_Android_Application.png)
 
@@ -36,12 +36,13 @@ baas.io를 이용하여 개발할 App의 프로젝트를 생성합니다.
 
 Jar 라이브러리로 Import하면 쉽게 개발 환경을 구성할 수 있는 장점이 있습니다. 반면, Project로 Import하시면 디버깅하실 때에, SDK 소스까지 함께 디버깅할 수 있고 로그 정보도 쉽게 확인할 수 있다는 장점이 있습니다. 따라서, Project로 Import하는 방법은 Android 개발에 익숙하신 분들께 권해드립니다.
 
-***<b>※ Project로 Import하실 경우 주의점</b>***
-> Project로 Import하실때 주의하실 점은 빌드할 때 생성되는 BuildConfig.java의 DEBUG 값이 true로 기본설정 됩니다. DEBUG가 true로 설정되어 있으면, baas.io와 통신하는 모든 로그 정보가 Logcat으로 표시되니, 출시전에는 꼭 DEBUG를 false로 수정하시기 바랍니다.
+<b>※ Project로 Import하실 경우 주의점</b>
+>- Project로 Import하실때 주의하실 점은 빌드할 때 생성되는 BuildConfig.java의 DEBUG 값이 true로 기본설정 됩니다. 
+>- DEBUG가 true로 설정되어 있으면, baas.io와 통신하는 모든 로그 정보가 Logcat으로 표시되니, 출시전에는 꼭 DEBUG를 false로 수정하시기 바랍니다.
 
-### <b> Eclipse로 사용하기</b>
+### Eclipse로 사용하기
 
-### <b>> Jar 라이브러리로 Import</b>
+#### 1. Jar 라이브러리로 Import
 
 jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적으로 Build Path를 설정해 주어야 합니다. 이전 버전은 "Step 3. Build path 설정"을 하지 않아도 됩니다.
 
@@ -58,153 +59,209 @@ jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적�
 2. Properties에서 Java Build Path를 선택합니다.
 3. Order에서 Android Private Libraries 항목이 체크가 안되어 있다면 체크하고 확인을 선택합니다.
 
-![<Java Build Path 설정>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Project-Properties-JavaBuildPath.png)
+	![<Java Build Path 설정>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Project-Properties-JavaBuildPath.png)
 
-***<b>※ 라이브러리 파일</b>***
-> 다운로드 받은 라이브러리 파일들은 아래와 같습니다.
+##### Step 4. 완료
 
-- baasioandroid.jar
+연동을 위한 설정이 완료되었습니다. 하지만 baas.io를 이용하기 위해서는 기본설정이 필요합니다.
+
+아래 링크를 눌러 기본설정을 해보겠습니다.
+
+[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-) 
+
+<b>※ 라이브러리 파일</b>
+>다운로드 받은 라이브러리 파일들은 아래와 같습니다.
+>
+>- baasioandroid.jar
 	- baas.io의 Core 라이브러리 입니다.
-- gcm.jar
+>- gcm.jar
 	- Push 서비스를 위한 [Google Cloud Messaging](http://developer.android.com/google/gcm/gs.html) 라이브러리입니다.
-- jackson-core.asl-1.9.1.jar, jackson-mapper-asl-1.9.1.jar
+>- jackson-core.asl-1.9.1.jar, jackson-mapper-asl-1.9.1.jar
 	- JSON 파서로 [Jackson](http://jackson.codehaus.org/)을 사용하고 있습니다.
-- spring-android-core-1.0.1.RELEASE.jar, spring-android-rest-template-1.0.1.RELEASE.jar
+>- spring-android-core-1.0.1.RELEASE.jar, spring-android-rest-template-1.0.1.RELEASE.jar
 	- 서버 통신 모듈은 [Spring for android](http://www.springsource.org/spring-android)를 사용하고 있습니다.
-- slf4j-android-1.6.1-RC1.jar
+>- slf4j-android-1.6.1-RC1.jar
 	- 로그를 위한 모듈입니다.
 
-### <b>> Project로 Import</b>
+#### 2. Project로 Import
 
 Project로 Import합니다. baas.io Android SDK와 연동하여 디버깅을 할 수 있습니다.
 
 ##### Step 1. 소스 다운로드하기
 
-***- 방법1: git clone***
+- 방법1: git clone
 
-baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거나 fork를 하셔서 자유롭게 이용하실 수 있습니다.
+	baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거나 fork를 하셔서 자유롭게 이용하실 수 있습니다.
 
-	git clone https://github.com/baasio/baas.io-sdk-android.git
+		git clone https://github.com/baasio/baas.io-sdk-android.git
 
-***- 방법2: 압축(Zip) 파일 다운로드***
+- 방법2: 압축(Zip) 파일 다운로드
 
-아래의 링크에서 zip파일을 다운로드 받아 원하는 위치에 압축해제 합니다.
+	아래의 링크에서 zip파일을 다운로드 받아 원하는 위치에 압축해제 합니다.
 
-	https://github.com/baasio/baas.io-sdk-android/archive/master.zip
+		https://github.com/baasio/baas.io-sdk-android/archive/master.zip
 
 ##### Step 2. SDK 프로젝트 Import
 
-<b>1.</b> "File-Import" 를 선택합니다.
+1. "File-Import" 를 선택합니다.
 
-![<Import>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/File-Import.png)
+	![<Import>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/File-Import.png)
 
-<b>2.</b> Import 다이얼로그에서 "General-Existing Projects into Workspace"를 선택하고 "Next"버튼을 선택합니다.
+2. Import 다이얼로그에서 "General-Existing Projects into Workspace"를 선택하고 "Next"버튼을 선택합니다.
 
-![<Existing Projects into Workspace>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Existing_Projects_into_Workspace.png)
+	![<Existing Projects into Workspace>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Existing_Projects_into_Workspace.png)
 
-<b>3.</b> 다음 Import 다이얼로그 화면에서 "Select root directory"의 "Browse"버튼을 눌러 다운로드 받은 SDK 폴더를 선택하고, "Projects:"에서 BaasioAndroid 프로젝트를 선택하고 "Finish"를 선택합니다.
+3. 다음 Import 다이얼로그 화면에서 "Select root directory"의 "Browse"버튼을 눌러 다운로드 받은 SDK 폴더를 선택하고, "Projects:"에서 BaasioAndroid 프로젝트를 선택하고 "Finish"를 선택합니다.
 
-![<Import BaasioAndroid project>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/select_BaasioAndroid.png)
+	![<Import BaasioAndroid project>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/select_BaasioAndroid.png)
 
-<b>4.</b> "Project-Clean..."하여 Clean Build하면 bin 폴더에 baasioandroid.jar 파일이 생성됩니다.
+4. "Project-Clean..."하여 Clean Build하면 bin 폴더에 baasioandroid.jar 파일이 생성됩니다.
 
 ##### Step 3. 생성한 프로젝트와 연동
 
-<b>1.</b> 생성된 프로젝트에서 오른쪽 마우스를 클릭하여 Properties를 선택합니다.
+1. 생성된 프로젝트에서 오른쪽 마우스를 클릭하여 Properties를 선택합니다.
 
-![<Properties 다이얼로그>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Project-Properties.png)
+	![<Properties 다이얼로그>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Project-Properties.png)
 
-<b>2.</b> Properties 다이얼로그에서 Android를 선택하고 아래에 있는 Library에서 Add버튼을 선택합니다.
+2. Properties 다이얼로그에서 Android를 선택하고 아래에 있는 Library에서 Add버튼을 선택합니다.
 
-![<Import>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Project-Properties-Dialog.png)
+	![<Import>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Project-Properties-Dialog.png)
 
-<b>3.</b> Projection Selection 다이얼로그에서 BaasioAndroid 프로젝트를 선택하고, "OK"를 선택합니다.
+3. Projection Selection 다이얼로그에서 BaasioAndroid 프로젝트를 선택하고, "OK"를 선택합니다.
 
-![<Import>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Project_Selection.png)
+	![<Import>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Project_Selection.png)
 
-<b>4.</b> BaasioAndroid 프로젝트의 libs 폴더에서 jar 파일들을 복사하여, 새로 생성한 프로젝트의 libs 폴더에 복사합니다.
+4. BaasioAndroid 프로젝트의 libs 폴더에서 jar 파일들을 복사하여, 새로 생성한 프로젝트의 libs 폴더에 복사합니다.
 
-![<Copy>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/BaasioAndroid-libs.png)
+	![<Copy>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/BaasioAndroid-libs.png)
 
-jar 파일들을 복사
+	jar 파일들을 복사
  
 
-![<Paste>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/NewProject-libs.png)
+	![<Paste>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/NewProject-libs.png)
 
-복사한 jar 파일들을 붙여넣기
+	복사한 jar 파일들을 붙여넣기
+
+##### Step 4. 완료
+
+연동을 위한 설정이 완료되었습니다. 하지만 baas.io를 이용하기 위해서는 기본설정이 필요합니다.
+
+아래 링크를 눌러 기본설정을 해보겠습니다.
+
+[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-) 
 
 <br>
 
 ### <b> Android Studio 또는 Intellij로 사용하기</b>
 
-### <b>> Jar 라이브러리로 Import</b>
+#### 1. Jar 라이브러리로 Import
 
 ##### Step 1. 라이브러리 파일 다운로드
+
 1. 라이브러리 최신 버전은 [이 링크](https://github.com/baasio/baas.io-sdk-android/wiki/Version-History)에서 다운로드 할 수 있습니다.
 2. 다운로드 받은 zip파일을 원하는 위치에 압축해제합니다.
 	
 ##### Step 2. 라이브러리 파일들을 프로젝트로 복사
-생성된 프로젝트에 libs 폴더를 생성하고 다운로드 받은 jar파일을 복사합니다.
-![<Android Studio library copy>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/1.png)
-##### Step 3. Project Structure를 선택
-![<Android Studio Step3>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/2.png)
-##### Step 4. Jars or directories… 선택
-![<Android Studio Step4>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/3.png)
-##### Step 5. jar파일 선택 후 확인
-libs 폴더에 복사된 jar파일들을 선택합니다.
-![<Android Studio Step5>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/4.png)
-##### Step 6. 완료
-![<Android Studio finish>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/5.png)
+
+1. 생성된 프로젝트에 libs 폴더를 생성하고 다운로드 받은 jar파일을 복사합니다.
+
+	![<Android Studio library copy>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/1.png)
+
+##### Step 3. Project Structure 설정
+
+1. 아래의 그림과 같이 Project Structure를 클릭합니다.
+
+	![<Android Studio Step3>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/2.png)
+
+2. Modules > Dependencies 탭 > "+"버튼 클릭 > Jars or directories…를 선택합니다.
+
+	![<Android Studio Step4>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/3.png)
+
+3. libs 폴더의 모든 jar를 선택하여 추가되도록 설정합니다.
+
+	![<Android Studio Step5>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/4.png)
+
+4. OK를 선택하여 완료합니다.
+
+	![<Android Studio finish>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/5.png)
+
+##### Step 4. 완료
+
+연동을 위한 설정이 완료되었습니다. 하지만 baas.io를 이용하기 위해서는 기본설정이 필요합니다.
+
+아래 링크를 눌러 기본설정을 해보겠습니다.
+
+[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-) 
 
 <br>
 
-### <b>> Project로 Import</b>
+#### Project로 Import
 
 Project로 Import합니다. baas.io Android SDK와 연동하여 디버깅을 할 수 있습니다.
 
 ##### Step 1. 소스 다운로드하기
 
-***- 방법1: git clone***
+- 방법1: git clone
 
 baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거나 fork를 하셔서 자유롭게 이용하실 수 있습니다.
 
 	git clone https://github.com/baasio/baas.io-sdk-android.git
 
-***- 방법2: 압축(Zip) 파일 다운로드***
+- 방법2: 압축(Zip) 파일 다운로드
 
 아래의 링크에서 zip파일을 다운로드 받아 원하는 위치에 압축해제 합니다.
 
 	https://github.com/baasio/baas.io-sdk-android/archive/master.zip
 
-##### Step 2. Project Structure를 선택
-![<Android Studio Project Import Step2>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/1.png)
+##### Step 2. Project Structure의 Import Module
 
-##### Step 3. Modules Add하기
-Project Settings의 Modules에서 Add버튼을 클릭하여 Import Module을 선택합니다.
-![<Android Studio Project Import Step3>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/2.png)
+1. 아래의 그림과 같이 Project Structure를 클릭합니다.
+ 
+	![<Android Studio Project Import Step2>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/1.png)
 
-##### Step 4. 다운받았던 BaasioAndroid Project 선택 
-Step1에서 다운받았던 프로젝트를 선택합니다.
-![<Android Studio Project Import Step4>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/3.png)
+2. Modules > "+"버튼을 클릭하여 Import Module을 선택합니다.
 
-##### Step 5. Import Module 과정 완료하기
-Step5-1
-![<Android Studio Project Import Step5-1>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/4.png)
-Step5-2
-![<Android Studio Project Import Step5-2>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/5.png)
-Step5-3
-![<Android Studio Project Import Step5-3>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/6.png)
-Step5-4
-![<Android Studio Project Import Step5-4>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/7.png)
-Step5-5
-![<Android Studio Project Import Step5-5>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/8.png)
-##### Step 6. Module Dependency를 선택
-내가 생성했던 프로젝트를 선택하고 Module Dependency를 선택합니다.
-![<Android Studio Project Import Step6>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/9.png)
-##### Step 7. BaasioAndroid를 선택
-![<Android Studio Project Import Step7>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/10.png)
-##### Step 8. 완료
-![<Android Studio Project Import Step7>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/11.png)
+	![<Android Studio Project Import Step3>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/2.png)
+
+3. Select File or Directory to Import 다이얼로그에서 다운로드 받은 BaasioAndroid 프로젝트를 선택합니다.
+
+	![<Android Studio Project Import Step4>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/3.png)
+
+4. Import Module 다이얼로그에서 "Create module from existing sources"를 선택하여 Next를 선택합니다.
+
+	![<Android Studio Project Import Step5-1>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/4.png)
+
+5. 다음 화면에서 아래 그림과 같이 Next를 선택합니다.
+
+	![<Android Studio Project Import Step5-2>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/5.png)
+
+	![<Android Studio Project Import Step5-3>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/6.png)
+
+	![<Android Studio Project Import Step5-4>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/7.png)
+
+	![<Android Studio Project Import Step5-5>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/8.png)
+
+##### Step 3. Project Structure의 Module Dependency
+
+1. 내가 생성했던 프로젝트를 선택하고 Module Dependency를 선택합니다.
+
+	![<Android Studio Project Import Step6>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/9.png)
+
+2. Step 2를 통해 Import한 BaasioAndroid를 선택합니다.
+
+	![<Android Studio Project Import Step7>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/10.png)
+
+3. OK버튼을 눌러 설정을 완료합니다.
+
+	![<Android Studio Project Import Step7>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/11.png)
+
+##### Step 4. 완료
+
+연동을 위한 설정이 완료되었습니다. 하지만 baas.io를 이용하기 위해서는 기본설정이 필요합니다.
+
+아래 링크를 눌러 기본설정을 해보겠습니다.
+
+[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-) 
 
 <br>
 
@@ -345,13 +402,13 @@ AndroidMenifest.xml파일은 앱이 실행되는데 꼭 필요한 정보를 담�
 
 [Google API Key 발급하기](https://github.com/baasio/baas.io-sdk-android/wiki/How-to-Get-Google-API-Key)
 
-##### 1. 백엔드앱의 설정에 Google API Key 등록
+#### 1. 백엔드앱의 설정에 Google API Key 등록
 
 [baas.io](https://baas.io)이동 > My page > 백엔드앱을 선택 > 설정 > 푸쉬인증서 관리에 Google API Key를 등록합니다.
 
 ![<Google API Key 등록>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Portal-ApiKey.png) 
 
-##### 2. BaasioConfig.java 수정
+#### 2. BaasioConfig.java 수정
 
 BaasioConfig.java에 ```GCM_SENDER_ID```를 Google API Key를 발급받을 때 받은 Sender ID(Project ID)로 설정합니다.
 
@@ -373,7 +430,7 @@ BaasioConfig.java에 ```GCM_SENDER_ID```를 Google API Key를 발급받을 때 �
 	
 	}
 
-##### 3. BaasioApplication.java 수정
+#### 3. BaasioApplication.java 수정
 
 BaasioApplication의 onCreate()에서 Baas.io().init()을 호출해 준 후에 Baas.io().setGCMEnabled()를 호출합니다. 이때, 리턴되는 AsyncTask는 앱이 종료될때 정상 종료될 수 있도록 onTerminate()에서 cancel()을 호출하여 줍니다.
 
@@ -381,63 +438,63 @@ baas.io().setGcmEnabled()를 호출하면 Main UI Thread가 아닌 background에
 
 <b>아래 코드를 복사하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
 
-***<b>※ 최초 실행시에는 setGcmEnabled()가 null을 리턴합니다.</b>***
+<b>※ 최초 실행시에는 setGcmEnabled()가 null을 리턴합니다.</b>
 > 최초 실행할때는 setGcmEnabled()가 호출되면 null을 리턴하며, 이는 정상 동작입니다. 이때 Sender ID를 GCM 서버에 등록하는 과정이 이루어지며, 등록이 완료되면 자동으로 GCM이 활성화 됩니다.
 
-	package {package명};
-
-	import com.kth.baasio.Baas;
-	import com.kth.baasio.callback.BaasioDeviceCallback;
-	import com.kth.baasio.entity.push.BaasioDevice;
-	import com.kth.baasio.exception.BaasioException;
-	import com.kth.common.utils.LogUtils;
+		package {package명};
 	
-	import android.app.Application;
-	import android.os.AsyncTask;
-
-	public class BaasioApplication extends Application {
+		import com.kth.baasio.Baas;
+		import com.kth.baasio.callback.BaasioDeviceCallback;
+		import com.kth.baasio.entity.push.BaasioDevice;
+		import com.kth.baasio.exception.BaasioException;
+		import com.kth.common.utils.LogUtils;
 		
-		...
-		AsyncTask mGCMRegisterTask;
-		...
-
-		@Override
-    	public void onCreate() {
-			....
-			mGCMRegisterTask = Baas.io().setGcmEnabled(	//GCM 활성화
-					this
-					, null								//단말기를 등록할때 구분하기 위한 태그정보 ex) "female,orange"
-					, new BaasioDeviceCallback() {		//등록 결과를 받기 위한 Callback
-		            	@Override
-			            public void onException(BaasioException e) {
-			                // 실패
-			            }
+		import android.app.Application;
+		import android.os.AsyncTask;
+	
+		public class BaasioApplication extends Application {
 			
-			            @Override
-			            public void onResponse(BaasioDevice response) {
-			                // 성공
-		            	}
-	        		}
-					, BaasioConfig.GCM_SENDER_ID		//GCM Sender ID
-				);
+			...
+			AsyncTask mGCMRegisterTask;
+			...
+	
+			@Override
+	    	public void onCreate() {
+				....
+				mGCMRegisterTask = Baas.io().setGcmEnabled(	//GCM 활성화
+						this
+						, null								//단말기를 등록할때 구분하기 위한 태그정보 ex) "female,orange"
+						, new BaasioDeviceCallback() {		//등록 결과를 받기 위한 Callback
+			            	@Override
+				            public void onException(BaasioException e) {
+				                // 실패
+				            }
+				
+				            @Override
+				            public void onResponse(BaasioDevice response) {
+				                // 성공
+			            	}
+		        		}
+						, BaasioConfig.GCM_SENDER_ID		//GCM Sender ID
+					);
+			}
+	
+			...
+	
+			@Override
+	    	public void onTerminate() {
+				...
+		        if (mGCMRegisterTask != null) {
+		            mGCMRegisterTask.cancel(true);			//GCM 등록 작업 취소
+		        }
+				...
+				super.onTerminate();
+		    }
+	
+			...
 		}
 
-		...
-
-		@Override
-    	public void onTerminate() {
-			...
-	        if (mGCMRegisterTask != null) {
-	            mGCMRegisterTask.cancel(true);			//GCM 등록 작업 취소
-	        }
-			...
-			super.onTerminate();
-	    }
-
-		...
-	}
-
-##### 4. GCMIntentService.java 구현
+#### 4. GCMIntentService.java 구현
 
 GCMIntentService.java는 GCM에서 보내주는 각종 메시지를 처리하는 역할을 하며, onMessage()에서 해당 메시지를 이용하여 Notification Bar에서 메시지를 보여주는 등의 처리를 할 수 있습니다.
 
@@ -576,7 +633,7 @@ GCMIntentService.java는 GCM에서 보내주는 각종 메시지를 처리하는
 
 
 
-##### 5. GCMRedirectedBroadcastReceiver.java 구현
+#### 5. GCMRedirectedBroadcastReceiver.java 구현
 
 GCMRedirectedBroadcastReceiver.java는 GCMIntentService가 메시지를 받을 수 있도록 전달해주는 역할을 합니다.
 
@@ -621,7 +678,7 @@ GCMRedirectedBroadcastReceiver.java는 GCMIntentService가 메시지를 받을 �
 	}
 
 
-##### 6. AndroidMenifest.xml 수정
+#### 6. AndroidMenifest.xml 수정
 
 Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정합니다. <b>아래 코드를 복사하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
 
@@ -675,7 +732,7 @@ Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정
         <service android:name="{package명}.gcm.GCMIntentService" />
 	</application>
 
-##### 7. 푸쉬 확인해보기
+#### 7. 푸쉬 확인해보기
 
 [baas.io](https://baas.io)이동 > My page > 백엔드앱을 선택 > 푸시관리 > 푸시발송에서 내용을 입력하고 메시지를 보내보세요.
 
@@ -685,7 +742,7 @@ Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정
 
 테스트하시는 단말로 메시지가 도착하셨나요? 축하드립니다.!!! 
 
-***<b>※ 잘 안되시나요? Push가 정상 설정되었는지 확인하세요.</b>***
+<b>※ 잘 안되시나요? Push가 정상 설정되었는지 확인하세요.</b>
 >Push를 활성화를 하시면, 정상적으로 동작시키기 위해 아래 체크리스트를 확인 바랍니다.
 
 >1. <b><CHECK!!></b> Google Play가 설치된 실제 안드로이드 단말에서 테스트하셔야합니다.

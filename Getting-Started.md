@@ -39,6 +39,7 @@ Jar 라이브러리로 Import하면 쉽게 개발 환경을 구성할 수 있는
 ***<b>※ Project로 Import하실 경우 주의점</b>***
 > Project로 Import하실때 주의하실 점은 빌드할 때 생성되는 BuildConfig.java의 DEBUG 값이 true로 기본설정 됩니다. DEBUG가 true로 설정되어 있으면, baas.io와 통신하는 모든 로그 정보가 Logcat으로 표시되니, 출시전에는 꼭 DEBUG를 false로 수정하시기 바랍니다.
 
+### <b> Eclipse로 사용하기</b>
 
 ### <b>> Jar 라이브러리로 Import</b>
 
@@ -131,6 +132,78 @@ jar 파일들을 복사
 ![<Paste>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/NewProject-libs.png)
 
 복사한 jar 파일들을 붙여넣기
+
+<br>
+
+### <b> Android Studio 또는 Intellij로 사용하기</b>
+
+### <b>> Jar 라이브러리로 Import</b>
+
+##### Step 1. 라이브러리 파일 다운로드
+1. 라이브러리 최신 버전은 [이 링크](https://github.com/baasio/baas.io-sdk-android/wiki/Version-History)에서 다운로드 할 수 있습니다.
+2. 다운로드 받은 zip파일을 원하는 위치에 압축해제합니다.
+##### Step 2. 라이브러리 파일들을 프로젝트로 복사
+생성된 프로젝트에 libs 폴더를 생성하고 다운로드 받은 jar파일을 복사합니다.
+![<Android Studio library copy>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/1.png)
+##### Step 3. Project Structure를 선택
+![<Android Studio Step3>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/2.png)
+##### Step 4. Jars or directories… 선택
+![<Android Studio Step4>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/3.png)
+##### Step 5. jar파일 선택 후 확인
+libs 폴더에 복사된 jar파일들을 선택합니다.
+![<Android Studio Step5>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/4.png)
+##### Step 6. 완료
+![<Android Studio finish>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/jar_import/5.png)
+
+<br>
+
+### <b>> Project로 Import</b>
+
+Project로 Import합니다. baas.io Android SDK와 연동하여 디버깅을 할 수 있습니다.
+
+##### Step 1. 소스 다운로드하기
+
+***- 방법1: git clone***
+
+baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거나 fork를 하셔서 자유롭게 이용하실 수 있습니다.
+
+	git clone https://github.com/baasio/baas.io-sdk-android.git
+
+***- 방법2: 압축(Zip) 파일 다운로드***
+
+아래의 링크에서 zip파일을 다운로드 받아 원하는 위치에 압축해제 합니다.
+
+	https://github.com/baasio/baas.io-sdk-android/archive/master.zip
+
+##### Step 2. Project Structure를 선택
+![<Android Studio Project Import Step2>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/1.png)
+
+##### Step 3. Modules Add하기
+Project Settings의 Modules에서 Add버튼을 클릭하여 Import Module을 선택합니다.
+![<Android Studio Project Import Step3>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/2.png)
+
+##### Step 4. 다운받았던 BaasioAndroid Project 선택 
+Step1에서 다운받았던 프로젝트를 선택합니다.
+![<Android Studio Project Import Step4>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/3.png)
+
+##### Step 5. Import Module 과정 완료하기
+Step5-1
+![<Android Studio Project Import Step5-1>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/4.png)
+Step5-2
+![<Android Studio Project Import Step5-2>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/5.png)
+Step5-3
+![<Android Studio Project Import Step5-3>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/6.png)
+Step5-4
+![<Android Studio Project Import Step5-4>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/7.png)
+Step5-5
+![<Android Studio Project Import Step5-5>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/8.png)
+##### Step 6. Module Dependency를 선택
+내가 생성했던 프로젝트를 선택하고 Module Dependency를 선택합니다.
+![<Android Studio Project Import Step6>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/9.png)
+##### Step 7. BaasioAndroid를 선택
+![<Android Studio Project Import Step7>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/10.png)
+##### Step 8. 완료
+![<Android Studio Project Import Step7>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/11.png)
 
 <br>
 

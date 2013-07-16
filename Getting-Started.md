@@ -6,12 +6,12 @@ baas.io Android SDK 는 오픈소스로 제공되고 있습니다. SDK 코드의
 android 개발자 여러분의 참여를 환영합니다.
 
 
-### <b>※ 개발하기 전에 다시 한번 체크하기</b>
+### <b>※ 시작하기 전에 알아두기</b>
 
 - baas.io에 가입이 필요합니다. [baas.io 가입 페이지](https://baas.io/signUp.html)에서 가입하실 수 있습니다.
 - Android ADT 및 SDK를 항상 최신으로 유지하는 것을 권장합니다. 개발툴은 ["Get the Android SDK"](http://developer.android.com/sdk/index.html)를 확인하시기 바랍니다.
 - Text file encoding 방법이 UTF-8 기준으로 개발되어 있습니다. 사용하시는 개발툴의 Text file encoding 설정이 UTF-8로 되어 있는지 확인합니다.
-- 처음 개발하실 때에는 [다운로드 페이지](https://baas.io/docs/ko/android/download.html)에서 Android용 baas.io Startup Project를 다운받아 사용하실 것을 권장합니다.
+- 처음 개발하실 때에는 [baas.io Startup Project](https://github.com/baasio/baas.io-startup-android/archive/master.zip)를 다운받아 사용하실 것을 권장합니다.
 
 <br>
 
@@ -34,27 +34,34 @@ baas.io를 이용하여 개발할 App의 프로젝트를 생성합니다.
 
 앞에서 생성한 프로젝트와 baas.io Android SDK를 연동합니다. Import하는 방법은 jar 라이브러리로 Import하는 방법과 Project로 Import하는 방법이 있습니다.
 
-Jar 라이브러리로 Import하면 쉽게 개발 환경을 구성할 수 있는 장점이 있습니다. 반면, Project로 Import하시면 디버깅하실 때에, SDK 소스까지 함께 디버깅할 수 있고 로그 정보도 쉽게 확인할 수 있다는 장점이 있습니다. 따라서, Project로 Import하는 방법은 Android 개발에 익숙하신 분들께 권해드립니다.
+Jar 라이브러리로 Import하면 쉽게 개발 환경을 구성할 수 있는 장점이 있습니다. 반면, Project로 Import하시면 디버깅하실 때에, SDK 소스까지 함께 디버깅할 수 있고, 로그 정보도 쉽게 확인할 수 있다는 장점이 있습니다. 따라서, Project로 Import하는 방법은 Android 개발에 익숙하신 분들께 권해드립니다.
 
 <b>※ Project로 Import하실 경우 주의점</b>
 >- Project로 Import하실때 주의하실 점은 빌드할 때 생성되는 BuildConfig.java의 DEBUG 값이 true로 기본설정 됩니다. 
 >- DEBUG가 true로 설정되어 있으면, baas.io와 통신하는 모든 로그 정보가 Logcat으로 표시되니, 출시전에는 꼭 DEBUG를 false로 수정하시기 바랍니다.
 
-### Eclipse로 사용하기
+### Eclipse 개발환경
 
-#### 1. Jar 라이브러리로 Import
+Eclipse를 개발도구로 사용하시는 분들은 이 가이드를 따르시면 됩니다. 
+
+Import하는 방법은 jar 라이브러리로 연동하는 방법과 Project로 연동하는 방법 두 가지가 있습니다.
+
+#### 1. Jar 라이브러리로 연동하기
 
 jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적으로 Build Path를 설정해 주어야 합니다. 이전 버전은 "Step 3. Build path 설정"을 하지 않아도 됩니다.
 
 ##### Step 1. 라이브러리 파일 다운로드
+
 1. 라이브러리 최신 버전은 [이 링크](https://github.com/baasio/baas.io-sdk-android/wiki/Version-History)에서 다운로드 할 수 있습니다.
 2. 다운로드 받은 zip파일을 원하는 위치에 압축해제합니다.
 	 
 ##### Step 2. 라이브러리 파일들을 프로젝트로 복사
+
 1. 생성된 프로젝트에 libs 폴더를 생성하고 다운로드 받은 jar파일을 복사합니다.
 2. Eclipse ADT에서 libs폴더가 보이지 않으면 프로젝트를 선택하여 F5를 눌러 refresh합니다.
 
 ##### Step 3. Build path 설정(ADT 22)
+
 1. Package Explorer 화면에서 생성된 프로젝트를 선택하고 Properties를 선택합니다.
 2. Properties에서 Java Build Path를 선택합니다.
 3. Order에서 Android Private Libraries 항목이 체크가 안되어 있다면 체크하고 확인을 선택합니다.
@@ -83,9 +90,9 @@ jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적�
 >- slf4j-android-1.6.1-RC1.jar
 	- 로그를 위한 모듈입니다.
 
-#### 2. Project로 Import
+#### 2. Project로 연동하기
 
-Project로 Import합니다. baas.io Android SDK와 연동하여 디버깅을 할 수 있습니다.
+Project로 Import합니다. baas.io Android SDK의 소스코드를 직접 연동하여 디버깅을 할 수 있습니다.
 
 ##### Step 1. 소스 다운로드하기
 
@@ -152,9 +159,13 @@ Project로 Import합니다. baas.io Android SDK와 연동하여 디버깅을 할
 
 <br>
 
-### <b> Android Studio 또는 Intellij로 사용하기</b>
+### Android Studio, Intellij 개발환경
 
-#### 1. Jar 라이브러리로 Import
+Eclipse를 개발도구로 사용하시는 분들은 이 가이드를 따르시면 됩니다.
+
+Import하는 방법은 jar 라이브러리로 연동하는 방법과 Project로 연동하는 방법 두 가지가 있습니다.
+
+#### 1. Jar 라이브러리로 연동하기
 
 ##### Step 1. 라이브러리 파일 다운로드
 
@@ -195,9 +206,9 @@ Project로 Import합니다. baas.io Android SDK와 연동하여 디버깅을 할
 
 <br>
 
-#### Project로 Import
+#### Project로 연동하기
 
-Project로 Import합니다. baas.io Android SDK와 연동하여 디버깅을 할 수 있습니다.
+Project로 Import합니다. baas.io Android SDK의 소스코드를 직접 연동하여 디버깅을 할 수 있습니다.
 
 ##### Step 1. 소스 다운로드하기
 
@@ -239,6 +250,8 @@ baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거�
 
 	![<Android Studio Project Import Step5-4>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/7.png)
 
+6. 마지막 화면에서 Finish를 클릭하여 완료합니다.
+ 
 	![<Android Studio Project Import Step5-5>](https://raw.github.com/wiki/baasio/baas.io-sdk-android/images/Android_Studio_Setting/project_import/8.png)
 
 ##### Step 3. Project Structure의 Module Dependency
@@ -266,7 +279,8 @@ baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거�
 <br>
 
 
-## <b>기본 설정</b> ##
+## 기본 설정
+
 baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필요합니다.
 
 기본적인 baas.io의 기본적인 데이터 서비스를 사용하기 위해서는 Android 앱의 전역 클래스인 Application를 상속받아 baas.io().init()을 호출하여 초기화해 줘야합니다. 또한, baas.io의 Push기능을 사용하기 위해서는 baas.io().setGcmEnabled()을 호출해줘야합니다.
@@ -780,7 +794,7 @@ Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정
 
 
 <a name="Congraturation"></a>
-## <b>축하드립니다.!!</b>
+## 축하드립니다.!!
 
 이제 모든 설정이 끝났습니다. 이제 baas.io Android SDK를 좀더 자세히 알아 볼까요?
 

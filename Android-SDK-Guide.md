@@ -194,6 +194,7 @@ Facebook Access Token을 이용하여 로그인합니다.
                 }
             });
 
+<a name="unsubscribe"></a>
 #### 탈퇴
 
 탈퇴를 하면 애플리케이션에서 해당 회원이 삭제됩니다.

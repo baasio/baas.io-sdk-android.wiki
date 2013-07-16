@@ -1,4 +1,5 @@
 - [Android SDK](https://github.com/baasio/baas.io-sdk-android) 
+	- [변경 이력 및 다운로드](https://github.com/baasio/baas.io-sdk-android/wiki/Version-History)
 	- [Getting Started](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started)
 		- [새로운 프로젝트 생성하기](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#--)
 		- [baas.io Android SDK와 연동하기](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#baasio-android-sdk-)
@@ -60,7 +61,6 @@
 	- [Facebook Guide](https://github.com/baasio/baas.io-sdk-android/wiki/Facebook-Guide)
 		- [API Key 발급부터 로그인까지](https://github.com/baasio/baas.io-sdk-android/wiki/Facebook-Guide#api-key--)
 	- [Google API Key 발급 Guide](https://github.com/baasio/baas.io-sdk-android/wiki/How-to-Get-Google-API-Key)
-	- [변경이력](https://github.com/baasio/baas.io-sdk-android/wiki/Version-History)
 - [Help Center UI Library](https://github.com/baasio/baas.io-helpcenter-android) ([Wiki](https://github.com/baasio/baas.io-helpcenter-android/wiki))
 	- [기본설정](https://github.com/baasio/baas.io-helpcenter-android/wiki#-)
 	- [프로젝트 연동하기](https://github.com/baasio/baas.io-helpcenter-android/wiki#project-import)

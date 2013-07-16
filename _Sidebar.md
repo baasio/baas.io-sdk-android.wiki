@@ -16,7 +16,7 @@
 			- [회원정보 수정](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#-)
 			- [로그인-username(email)](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#-usernameemail-1)
 			- [로그인-facebook](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#-facebook-1)
-			- [탈퇴](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide##wiki-unsubscribe)
+			- [탈퇴](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#wiki-unsubscribe)
 			- [비밀번호 변경](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#--1)
 			- [비밀번호 초기화](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#--2) 
 		- [Group 서비스](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide#group-)

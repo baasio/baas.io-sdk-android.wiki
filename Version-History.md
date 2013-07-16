@@ -7,6 +7,7 @@
 	- Push 단말 등록시 Tag의 길이 제한 변경(12자 => 36자)
 	- Spring for android 버전 교체(v1.0.0 => v1.0.1)
 	- HTTP 401 오류의 예외처리 개선
+	- BaasioLocation의 위도, 경도의 타입을 Double로 변경
  
 ##### v0.8.2 [다운로드](http://baasio.github.com/baas.io-sdk-android/libraries/baas.io-sdk-android-v0.8.2.zip)
     - 비밀번호 변경 및 초기화 제공

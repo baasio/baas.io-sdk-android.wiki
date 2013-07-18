@@ -74,7 +74,7 @@ jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적�
 
 아래 링크를 눌러 기본설정을 해보겠습니다.
 
-[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-) 
+- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-)</b> 
 
 <b>※ 라이브러리 파일</b>
 >다운로드 받은 라이브러리 파일들은 아래와 같습니다.
@@ -155,7 +155,7 @@ Project로 Import합니다. baas.io Android SDK의 소스코드를 직접 연동
 
 아래 링크를 눌러 기본설정을 해보겠습니다.
 
-[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-) 
+- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-)</b> 
 
 <br>
 
@@ -202,7 +202,7 @@ Import하는 방법은 jar 라이브러리로 연동하는 방법과 Project로 
 
 아래 링크를 눌러 기본설정을 해보겠습니다.
 
-[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-) 
+- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-)</b> 
 
 <br>
 
@@ -274,7 +274,7 @@ baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거�
 
 아래 링크를 눌러 기본설정을 해보겠습니다.
 
-[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-) 
+- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-)</b> 
 
 <br>
 
@@ -287,9 +287,8 @@ baas.io Android SDK를 이용하기 위해서는 간단한 기본 설정이 필�
 
 다만, Push를 이용하기 위해서는 GCM관련 모듈을 추가 구현해야합니다. Startup Project 또는 Sample Project에는 기본적인 GCM(Google Cloud Messaging)관련 모듈이 최적화되어 적용되어 있으니, 참고하여 개발하실 것을 권장합니다.
 
-[Startup Project 다운로드](https://github.com/baasio/baas.io-startup-android/archive/master.zip)
-
-[Sample Project 다운로드](https://github.com/baasio/baas.io-sample-android/archive/master.zip)
+- <b>[Startup Project 다운로드](https://github.com/baasio/baas.io-startup-android/archive/master.zip)</b>
+- <b>[Sample Project 다운로드](https://github.com/baasio/baas.io-sample-android/archive/master.zip)</b>
 
 GCM에 대한 기타 자세한 내용은 Android 개발자 사이트의 [Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 참고하시기 바랍니다.
 
@@ -414,7 +413,7 @@ AndroidMenifest.xml파일은 앱이 실행되는데 꼭 필요한 정보를 담�
 
 또한, Google API Key, Sender ID가 필요하며 발급 받는 방법은 아래 링크에 쉽게 설명되어 있으니 꼭 확인 바랍니다. 이 과정에서는 Google API Key와 Sender ID를 알고 계시는 것을 가정하겠습니다.
 
-[Google API Key 발급하기](https://github.com/baasio/baas.io-sdk-android/wiki/How-to-Get-Google-API-Key)
+- <b>[Google API Key 발급하기](https://github.com/baasio/baas.io-sdk-android/wiki/How-to-Get-Google-API-Key)</b>
 
 #### 1. 백엔드앱의 설정에 Google API Key 등록
 
@@ -800,7 +799,7 @@ Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정
 
 아래 링크를 누르시면 SDK 가이드로 이동됩니다.
 
-<b>[SDK Guide 보기](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide)</b>
+- <b>[SDK Guide 보기](https://github.com/baasio/baas.io-sdk-android/wiki/Android-SDK-Guide)</b>
 
 
 <br>

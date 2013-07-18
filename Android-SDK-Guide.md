@@ -2,7 +2,7 @@
 
 본 가이드는 baas.io Android SDK의 구조와 사용방법, 그리고 SDK를 이용하여 baas.io의 서비스들을 이용하는 방법을 가이드 합니다.
 
-<b>[SDK 변경이력 및 다운로드](https://github.com/baasio/baas.io-sdk-android/wiki/Version-History)</b>
+- <b>[SDK 변경이력 및 다운로드](https://github.com/baasio/baas.io-sdk-android/wiki/Version-History)</b>
 
 ### ※ 개발하기 전에 다시 한번 체크하기
 >- baas.io에 가입이 필요합니다. [baas.io 가입 페이지](https://baas.io/signUp.html)에서 가입하실 수 있습니다.
@@ -94,9 +94,9 @@ Facebook으로 가입을 하기 위해서는 먼저 Facebook의 Access token이 
 
 이미 구현되어 있는 [Sample Project](https://github.com/baasio/baas.io-sample-android)를 참고하셔도 좋습니다.
 
-[Sample Project 바로 다운로드하기](https://github.com/baasio/baas.io-sample-android/archive/master.zip)
+- <b>[Sample Project 바로 다운로드하기](https://github.com/baasio/baas.io-sample-android/archive/master.zip)</b>
 
-	BaasioUser.signUpViaFacebookInBackground(
+		BaasioUser.signUpViaFacebookInBackground(
 				mContext
 				, fb_access_token	//Facebook access token
 				, new BaasioSignInCallback() {
@@ -1080,7 +1080,7 @@ baas.io의 Push 서비스를 이용하기 위해서는 setGcmEnabled()를 이용
 
 다만, Push를 이용하기 위해서는 GCM관련 모듈을 추가 구현해야합니다. [Startup Project](https://github.com/baasio/baas.io-startup-android)에는 기본적인 GCM(Google Cloud Messaging)관련 모듈이 최적화되어 적용되어 있으니, [Startup Project](https://github.com/baasio/baas.io-startup-android)를 참고하여 개발하실 것을 권장합니다.
 
-- [Startup Project 다운로드](https://github.com/baasio/baas.io-startup-android/archive/master.zip)
+- <b>[Startup Project 다운로드](https://github.com/baasio/baas.io-startup-android/archive/master.zip)</b>
 
 관련 자세한 내용은 Getting Started의 [Push 기능 활성화](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#step-3-push--)를 참고 바랍니다.
 

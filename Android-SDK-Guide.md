@@ -1174,175 +1174,175 @@ baas.io Push 서비스는 iOS와 Android 모두 비슷한 용도로 사용할 �
 
 1. setMessage()를 이용한 방법
 
-	BaasioMessage message = new BaasioMessage();
-    message.setMessage(
-		"전체 발송"			// 전송할 메시지
-		, "homerun.caf"		// iOS APNS의 sound
-		, 1);				// iOS APNS badge 갯수
-
-    BaasioPush.sendPushInBackground(
-		message
-		, new BaasioCallback<BaasioMessage>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioMessage response) {
-                    if (response != null) {
-                        // 성공
-                    }
-
-                }
-            });
+		BaasioMessage message = new BaasioMessage();
+	    message.setMessage(
+			"전체 발송"			// 전송할 메시지
+			, "homerun.caf"		// iOS APNS의 sound
+			, 1);				// iOS APNS badge 갯수
+	
+	    BaasioPush.sendPushInBackground(
+			message
+			, new BaasioCallback<BaasioMessage>() {
+	
+	                @Override
+	                public void onException(BaasioException e) {
+	                    // 실패
+	                }
+	
+	                @Override
+	                public void onResponse(BaasioMessage response) {
+	                    if (response != null) {
+	                        // 성공
+	                    }
+	
+	                }
+	            });
 
 2. setPayload()를 이용한 방법
 
-	BaasioPayload payload = new BaasioPayload();
-	payload.setAlert("전체 발송");		// 전송할 메시지
-	payload.setSound("homerun.caf");	// iOS APNS의 sound
-	payload.setBadge(1);				// iOS APNS badge 갯수
-
-	BaasioMessage message = new BaasioMessage();
-    message.setPayload(payload);
-
-    BaasioPush.sendPushInBackground(
-		message
-		, new BaasioCallback<BaasioMessage>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioMessage response) {
-                    if (response != null) {
-                        // 성공
-                    }
-
-                }
-            });
+		BaasioPayload payload = new BaasioPayload();
+		payload.setAlert("전체 발송");		// 전송할 메시지
+		payload.setSound("homerun.caf");	// iOS APNS의 sound
+		payload.setBadge(1);				// iOS APNS badge 갯수
+	
+		BaasioMessage message = new BaasioMessage();
+	    message.setPayload(payload);
+	
+	    BaasioPush.sendPushInBackground(
+			message
+			, new BaasioCallback<BaasioMessage>() {
+	
+	                @Override
+	                public void onException(BaasioException e) {
+	                    // 실패
+	                }
+	
+	                @Override
+	                public void onResponse(BaasioMessage response) {
+	                    if (response != null) {
+	                        // 성공
+	                    }
+	
+	                }
+	            });
 
 ##### 플랫폼별 발송
 
 1. setMessage()를 이용한 방법
 
-	BaasioMessage message = new BaasioMessage();
-    message.setMessage(
-		"안드로이드만 발송"	// 전송할 메시지
-		, "homerun.caf"		// iOS APNS의 sound
-		, 2);				// iOS APNS badge 갯수
-	message.setPlatform(BaasioMessage.PLATFORM_FLAG_TYPE_GCM); // Android GCM으로만 발송
-
-    BaasioPush.sendPushInBackground(
-		message
-		, new BaasioCallback<BaasioMessage>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioMessage response) {
-                    if (response != null) {
-                        // 성공
-                    }
-
-                }
-            });
+		BaasioMessage message = new BaasioMessage();
+	    message.setMessage(
+			"안드로이드만 발송"	// 전송할 메시지
+			, "homerun.caf"		// iOS APNS의 sound
+			, 2);				// iOS APNS badge 갯수
+		message.setPlatform(BaasioMessage.PLATFORM_FLAG_TYPE_GCM); // Android GCM으로만 발송
+	
+	    BaasioPush.sendPushInBackground(
+			message
+			, new BaasioCallback<BaasioMessage>() {
+	
+	                @Override
+	                public void onException(BaasioException e) {
+	                    // 실패
+	                }
+	
+	                @Override
+	                public void onResponse(BaasioMessage response) {
+	                    if (response != null) {
+	                        // 성공
+	                    }
+	
+	                }
+	            });
 
 2. setPayload()를 이용한 방법
 
-	BaasioPayload payload = new BaasioPayload();
-	payload.setAlert("안드로이드만 발송");	// 전송할 메시지
-	payload.setSound("homerun.caf");		// iOS APNS의 sound
-	payload.setBadge(2);					// iOS APNS badge 갯수
-
-	BaasioMessage message = new BaasioMessage();
-    message.setPayload(payload);
-	message.setPlatform(BaasioMessage.PLATFORM_FLAG_TYPE_GCM); // Android GCM으로만 발송
-
-    BaasioPush.sendPushInBackground(
-		message
-		, new BaasioCallback<BaasioMessage>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioMessage response) {
-                    if (response != null) {
-                        // 성공
-                    }
-
-                }
-            });
+		BaasioPayload payload = new BaasioPayload();
+		payload.setAlert("안드로이드만 발송");	// 전송할 메시지
+		payload.setSound("homerun.caf");		// iOS APNS의 sound
+		payload.setBadge(2);					// iOS APNS badge 갯수
+	
+		BaasioMessage message = new BaasioMessage();
+	    message.setPayload(payload);
+		message.setPlatform(BaasioMessage.PLATFORM_FLAG_TYPE_GCM); // Android GCM으로만 발송
+	
+	    BaasioPush.sendPushInBackground(
+			message
+			, new BaasioCallback<BaasioMessage>() {
+	
+	                @Override
+	                public void onException(BaasioException e) {
+	                    // 실패
+	                }
+	
+	                @Override
+	                public void onResponse(BaasioMessage response) {
+	                    if (response != null) {
+	                        // 성공
+	                    }
+	
+	                }
+	            });
 
 ##### 태그별 발송
 
 1. setMessage()를 이용한 방법
 
-	BaasioMessage message = new BaasioMessage();
-    message.setMessage(
-		"태그별 발송"			// 전송할 메시지
-		, "homerun.caf"		// iOS APNS의 sound
-		, 3);				// iOS APNS badge 갯수
-	message.setTarget(BaasioMessage.TARGET_TYPE_TAG);	// 태그별 발송
-	message.setTo("friend,male");						// friend와 male tag로 등록된 단말로 발송 
-
-    BaasioPush.sendPushInBackground(
-			message
-			, new BaasioCallback<BaasioMessage>() {
-
-                	@Override
-	                public void onException(BaasioException e) {
-	                    // 실패
-	                }
+		BaasioMessage message = new BaasioMessage();
+	    message.setMessage(
+			"태그별 발송"			// 전송할 메시지
+			, "homerun.caf"		// iOS APNS의 sound
+			, 3);				// iOS APNS badge 갯수
+		message.setTarget(BaasioMessage.TARGET_TYPE_TAG);	// 태그별 발송
+		message.setTo("friend,male");						// friend와 male tag로 등록된 단말로 발송 
 	
-	                @Override
-	                public void onResponse(BaasioMessage response) {
-	                    if (response != null) {
-	                        // 성공
-	                    }
+	    BaasioPush.sendPushInBackground(
+				message
+				, new BaasioCallback<BaasioMessage>() {
 	
-	                }
-	            });
+	                	@Override
+		                public void onException(BaasioException e) {
+		                    // 실패
+		                }
+		
+		                @Override
+		                public void onResponse(BaasioMessage response) {
+		                    if (response != null) {
+		                        // 성공
+		                    }
+		
+		                }
+		            });
 
 2. setPayload()를 이용한 방법
 
-	BaasioPayload payload = new BaasioPayload();
-	payload.setAlert("태그별 발송");		// 전송할 메시지
-	payload.setSound("homerun.caf");	// iOS APNS의 sound
-	payload.setBadge(3);				// iOS APNS badge 갯수
-
-	BaasioMessage message = new BaasioMessage();
-    message.setPayload(payload);
-	message.setTarget(BaasioMessage.TARGET_TYPE_TAG);	// 태그별 발송
-	message.setTo("friend,male");						// friend와 male tag로 등록된 단말로 발송 
-
-    BaasioPush.sendPushInBackground(
-			message
-			, new BaasioCallback<BaasioMessage>() {
-
-                	@Override
-	                public void onException(BaasioException e) {
-	                    // 실패
-	                }
+		BaasioPayload payload = new BaasioPayload();
+		payload.setAlert("태그별 발송");		// 전송할 메시지
+		payload.setSound("homerun.caf");	// iOS APNS의 sound
+		payload.setBadge(3);				// iOS APNS badge 갯수
 	
-	                @Override
-	                public void onResponse(BaasioMessage response) {
-	                    if (response != null) {
-	                        // 성공
-	                    }
+		BaasioMessage message = new BaasioMessage();
+	    message.setPayload(payload);
+		message.setTarget(BaasioMessage.TARGET_TYPE_TAG);	// 태그별 발송
+		message.setTo("friend,male");						// friend와 male tag로 등록된 단말로 발송 
 	
-	                }
-	            });
+	    BaasioPush.sendPushInBackground(
+				message
+				, new BaasioCallback<BaasioMessage>() {
+	
+	                	@Override
+		                public void onException(BaasioException e) {
+		                    // 실패
+		                }
+		
+		                @Override
+		                public void onResponse(BaasioMessage response) {
+		                    if (response != null) {
+		                        // 성공
+		                    }
+		
+		                }
+		            });
 
 ##### 예약 발송
 
@@ -1350,59 +1350,59 @@ baas.io Push 서비스는 iOS와 Android 모두 비슷한 용도로 사용할 �
 
 1. setMessage()를 이용한 방법
 
-	BaasioMessage message = new BaasioMessage();
-    message.setMessage(
-		"예약 발송"			// 전송할 메시지
-		, "homerun.caf"		// iOS APNS의 sound
-		, 4);	// iOS APNS badge 갯수
-	message.setReserve("201301251422");	// 2013년 1월 25일 오후 2시 22분
-
-    BaasioPush.sendPushInBackground(
-		message
-		, new BaasioCallback<BaasioMessage>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioMessage response) {
-                    if (response != null) {
-                        // 성공
-                    }
-
-                }
-            });
+		BaasioMessage message = new BaasioMessage();
+	    message.setMessage(
+			"예약 발송"			// 전송할 메시지
+			, "homerun.caf"		// iOS APNS의 sound
+			, 4);	// iOS APNS badge 갯수
+		message.setReserve("201301251422");	// 2013년 1월 25일 오후 2시 22분
+	
+	    BaasioPush.sendPushInBackground(
+			message
+			, new BaasioCallback<BaasioMessage>() {
+	
+	                @Override
+	                public void onException(BaasioException e) {
+	                    // 실패
+	                }
+	
+	                @Override
+	                public void onResponse(BaasioMessage response) {
+	                    if (response != null) {
+	                        // 성공
+	                    }
+	
+	                }
+	            });
 
 2. setPayload()를 이용한 방법
 
-	BaasioPayload payload = new BaasioPayload();
-	payload.setAlert("예약 발송");		// 전송할 메시지
-	payload.setSound("homerun.caf");	// iOS APNS의 sound
-	payload.setBadge(4);				// iOS APNS badge 갯수
-
-	BaasioMessage message = new BaasioMessage();
-	message.setReserve("201301251422");	// 2013년 1월 25일 오후 2시 22분
-	message.setPayload(payload);
-
-    BaasioPush.sendPushInBackground(
-		message
-		, new BaasioCallback<BaasioMessage>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioMessage response) {
-                    if (response != null) {
-                        // 성공
-                    }
-
-                }
-            });
+		BaasioPayload payload = new BaasioPayload();
+		payload.setAlert("예약 발송");		// 전송할 메시지
+		payload.setSound("homerun.caf");	// iOS APNS의 sound
+		payload.setBadge(4);				// iOS APNS badge 갯수
+	
+		BaasioMessage message = new BaasioMessage();
+		message.setReserve("201301251422");	// 2013년 1월 25일 오후 2시 22분
+		message.setPayload(payload);
+	
+	    BaasioPush.sendPushInBackground(
+			message
+			, new BaasioCallback<BaasioMessage>() {
+	
+	                @Override
+	                public void onException(BaasioException e) {
+	                    // 실패
+	                }
+	
+	                @Override
+	                public void onResponse(BaasioMessage response) {
+	                    if (response != null) {
+	                        // 성공
+	                    }
+	
+	                }
+	            });
 
 ##### 개별 발송
 
@@ -1410,61 +1410,61 @@ baas.io Push 서비스는 iOS와 Android 모두 비슷한 용도로 사용할 �
 
 1. setMessage()를 이용한 방법
 
-	BaasioMessage message = new BaasioMessage();
-    message.setMessage(
-		"개별 발송"			// 전송할 메시지
-		, "homerun.caf"		// iOS APNS의 sound
-		, 5);	// iOS APNS badge 갯수
-	message.setTarget(BaasioMessage.TARGET_TYPE_USER);	// 회원 개별 발송
-	message.setTo("uuid1,uuid2");						// uuid1, uuid2의 회원에게 전송
-
-    BaasioPush.sendPushInBackground(
-		message
-		, new BaasioCallback<BaasioMessage>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioMessage response) {
-                    if (response != null) {
-                        // 성공
-                    }
-
-                }
-            });
+		BaasioMessage message = new BaasioMessage();
+	    message.setMessage(
+			"개별 발송"			// 전송할 메시지
+			, "homerun.caf"		// iOS APNS의 sound
+			, 5);	// iOS APNS badge 갯수
+		message.setTarget(BaasioMessage.TARGET_TYPE_USER);	// 회원 개별 발송
+		message.setTo("uuid1,uuid2");						// uuid1, uuid2의 회원에게 전송
+	
+	    BaasioPush.sendPushInBackground(
+			message
+			, new BaasioCallback<BaasioMessage>() {
+	
+	                @Override
+	                public void onException(BaasioException e) {
+	                    // 실패
+	                }
+	
+	                @Override
+	                public void onResponse(BaasioMessage response) {
+	                    if (response != null) {
+	                        // 성공
+	                    }
+	
+	                }
+	            });
 
 2. setPayload()를 이용한 방법
 
-	BaasioPayload payload = new BaasioPayload();
-	payload.setAlert("개별 발송");		// 전송할 메시지
-	payload.setSound("homerun.caf");	// iOS APNS의 sound
-	payload.setBadge(5);				// iOS APNS badge 갯수
-
-	BaasioMessage message = new BaasioMessage();
-    message.setPayload(payload);
-	message.setTarget(BaasioMessage.TARGET_TYPE_USER);	// 회원 개별 발송
-	message.setTo("uuid1,uuid2");						// uuid1, uuid2의 회원에게 전송
-
-    BaasioPush.sendPushInBackground(
-		message
-		, new BaasioCallback<BaasioMessage>() {
-
-                @Override
-                public void onException(BaasioException e) {
-                    // 실패
-                }
-
-                @Override
-                public void onResponse(BaasioMessage response) {
-                    if (response != null) {
-                        // 성공
-                    }
-
-                }
-            });
+		BaasioPayload payload = new BaasioPayload();
+		payload.setAlert("개별 발송");		// 전송할 메시지
+		payload.setSound("homerun.caf");	// iOS APNS의 sound
+		payload.setBadge(5);				// iOS APNS badge 갯수
+	
+		BaasioMessage message = new BaasioMessage();
+	    message.setPayload(payload);
+		message.setTarget(BaasioMessage.TARGET_TYPE_USER);	// 회원 개별 발송
+		message.setTo("uuid1,uuid2");						// uuid1, uuid2의 회원에게 전송
+	
+	    BaasioPush.sendPushInBackground(
+			message
+			, new BaasioCallback<BaasioMessage>() {
+	
+	                @Override
+	                public void onException(BaasioException e) {
+	                    // 실패
+	                }
+	
+	                @Override
+	                public void onResponse(BaasioMessage response) {
+	                    if (response != null) {
+	                        // 성공
+	                    }
+	
+	                }
+	            });
 
 ##### 커스텀 필드와 함께 발송(v0.8.3 이후 적용)
 

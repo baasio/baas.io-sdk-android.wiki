@@ -1082,7 +1082,7 @@ baas.io의 Push 서비스를 이용하기 위해서는 setGcmEnabled()를 이용
 
 - <b>[Startup Project 다운로드](https://github.com/baasio/baas.io-startup-android/archive/master.zip)</b>
 
-관련 자세한 내용은 Getting Started의 [Push 기능 활성화](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#step-3-push--)를 참고 바랍니다.
+관련 자세한 내용은 Getting Started의 [Push 기능 활성화](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#step-3-push-%EA%B8%B0%EB%8A%A5-%ED%99%9C%EC%84%B1%ED%99%94)를 참고 바랍니다.
 
 기타 GCM 관련 자세한 사항은 [Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 참고하시기 바랍니다. 
 
@@ -1092,7 +1092,7 @@ BaasioPush 클래스는, 단말을 등록/해제/갱신 시켜주기 위한 기�
 
 이 함수의 등록/해제/갱신 함수를 이용하기 위해서는 GCM에 대한 깊은 이해가 필요합니다. 
 
-[Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 확인하셔서 BaasioPush 클래스를 이용하여 직접 구현하시는 것도 좋지만, 가급적 [Push 기능 활성화](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#step-3-push--)를 확인하시어 구현하시거나, [Startup Project](https://github.com/baasio/baas.io-startup-android)의 검증된 방법으로 하시길 권장합니다. 
+[Google Cloud Messaging for Android](http://developer.android.com/google/gcm/index.html)를 확인하셔서 BaasioPush 클래스를 이용하여 직접 구현하시는 것도 좋지만, 가급적 [Push 기능 활성화](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#step-3-push-%EA%B8%B0%EB%8A%A5-%ED%99%9C%EC%84%B1%ED%99%94)를 확인하시어 구현하시거나, [Startup Project](https://github.com/baasio/baas.io-startup-android)의 검증된 방법으로 하시길 권장합니다. 
 
 #### 단말 등록하기
 

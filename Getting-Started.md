@@ -74,7 +74,7 @@ jar 라이브러리를 Import하는 방법은 ADT 버전 22에서는 추가적�
 
 아래 링크를 눌러 기본설정을 해보겠습니다.
 
-- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-)</b> 
+- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#%EA%B8%B0%EB%B3%B8-%EC%84%A4%EC%A0%95)</b> 
 
 <b>※ 라이브러리 파일</b>
 >다운로드 받은 라이브러리 파일들은 아래와 같습니다.
@@ -202,7 +202,7 @@ Import하는 방법은 jar 라이브러리로 연동하는 방법과 Project로 
 
 아래 링크를 눌러 기본설정을 해보겠습니다.
 
-- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-)</b> 
+- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#%EA%B8%B0%EB%B3%B8-%EC%84%A4%EC%A0%95)</b> 
 
 <br>
 
@@ -274,7 +274,7 @@ baas.io android SDK 는 오픈 소스로 제공됩니다. clone을 받으시거�
 
 아래 링크를 눌러 기본설정을 해보겠습니다.
 
-- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-)</b> 
+- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#%EA%B8%B0%EB%B3%B8-%EC%84%A4%EC%A0%95)</b> 
 
 <br>
 

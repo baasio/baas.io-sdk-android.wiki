@@ -155,7 +155,7 @@ Project로 Import합니다. baas.io Android SDK의 소스코드를 직접 연동
 
 아래 링크를 눌러 기본설정을 해보겠습니다.
 
-- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#-)</b> 
+- <b>[기본설정](https://github.com/baasio/baas.io-sdk-android/wiki/Getting-Started#%EA%B8%B0%EB%B3%B8-%EC%84%A4%EC%A0%95)</b> 
 
 <br>
 

@@ -1540,7 +1540,7 @@ BaasioHelp 클래스를 이용하여 baas.io 고객센터 서비스를 구현할
 
 baas.io Android SDK에서는 모바일에서 고객센터를 쉽게 구현하실 수 있도록 고객센터 UI 라이브러리를 오픈소스 라이브러리 형태로 제공해드리고 있습니다. 이 UI 라이브러리를 이용하시면 간단히 구현하실 수 있습니다. 
 
-고객센터 UI 라이브러리는 [다운로드 페이지](https://baas.io/docs/ko/android/download.html)에서 다운로드 받으실 수 있습니다.
+-<B>[고객센터 UI 라이브러리 다운로드](https://github.com/baasio/baas.io-helpcenter-android/archive/master.zip)</b>
 
 ### BaasioHelp
 

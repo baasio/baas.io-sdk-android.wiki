@@ -1120,7 +1120,7 @@ BaasioPush 클래스는, 단말을 등록/해제/갱신 시켜주기 위한 기�
             });
 
 	// 태그 정보와 함께 단말 등록
-	BaasioDeviceAsyncTask mGCMRegisterTask = BaasioPush.registerInBackground(
+	BaasioDeviceAsyncTask mGCMRegisterTask = BaasioPush.registerWithTagsInBackground(
 			context
 			, tags			// 태그 정보
 			, new BaasioDeviceCallback() {

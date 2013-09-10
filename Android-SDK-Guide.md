@@ -894,17 +894,19 @@ BaasioFile을 이용하여 파일을 업로드하거나 다운로드 할 수 있
 
 #### 파일 다운로드
 
-업로드된 파일을 다운로드 합니다. 다운로드 경로를 폴더, 즉 "/"로 끝나도록 입력하면, BaasioFile에 저장된 filename으로 다운로드합니다. 파일이름으로 입력하면 입력한 파일 이름으로 다운로드합니다.
+업로드된 파일을 다운로드 합니다. 다운로드 경로를 폴더, 즉 "/"로 끝나도록 입력하면, BaasioFile에 설정된 filename으로 다운로드합니다. 파일이름으로 입력하면 입력한 파일 이름으로 다운로드합니다.
 
 예를 들어, 아래의 소스코드와 같이, localPath가 "/mnt/sdcard/baasio/test.txt"라고 되어 있으면, 해당 경로의 "test.txt"라는 이름으로 다운로드 되고, localPath가 "/mnt/sdcard/baasio/"라고 되어 있으면, BaasioFile의 filename으로 설정되어 있는 파일 이름으로 다운로드 됩니다. 
 
 filename은 업로드시에 setFilename()으로 설정할 수 있으며, 특별히 설정하지 않으면 업로드 하려는 파일의 이름으로 설정됩니다. 
 
+아래는 localPath에 파일이름을 포함하여 전체 경로가 들어있을 경우입니다.
+
 	String localPath = "/mnt/sdcard/baasio/test.txt";
 
-	BaasioFile uploadFile = new BaasioFile();
-	uploadFile.setUuid(uuid);
-	BaasioDownloadAsyncTask mDownloadFileAsyncTask = uploadFile.fileDownloadInBackground(
+	BaasioFile downloadFile = new BaasioFile();
+	downloadFile.setUuid(uuid);
+	BaasioDownloadAsyncTask mDownloadFileAsyncTask = downloadFile.fileDownloadInBackground(
 			localPath		// 다운로드 경로
 			, new BaasioDownloadCallback() {
 
@@ -923,7 +925,34 @@ filename은 업로드시에 setFilename()으로 설정할 수 있으며, 특별�
                     // 실패
                 }
             });
+            
+아래는 localPath에 파일이름을 포함하지 않은 폴더의 경로가 있을 경우입니다.
 
+	String localPath = "/mnt/sdcard/baasio/";
+
+	BaasioFile downloadFile = new BaasioFile();
+	downloadFile.setUuid(uuid);
+	downloadFile.setFilename("test.txt");
+	BaasioDownloadAsyncTask mDownloadFileAsyncTask = downloadFile.fileDownloadInBackground(
+			localPath		// 다운로드 경로
+			, new BaasioDownloadCallback() {
+
+                @Override
+                public void onResponse(String localFilePath) {
+					// 성공
+                }
+
+                @Override
+                public void onProgress(long total, long current) {
+                    // 진행 상황
+                }
+
+                @Override
+                public void onException(BaasioException e) {
+                    // 실패
+                }
+            });
+            
 #### 파일 업/다운로드 취소
 
 파일을 업로드/다운로드하던 중에 취소를 할 수 있습니다. 취소를 하기 위해서는 업로드/다운로드시에 Return되는 Task를 이용합니다.

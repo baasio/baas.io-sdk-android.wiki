@@ -1,7 +1,7 @@
 ##### v0.8.5(최신) [다운로드](http://baasio.github.com/baas.io-sdk-android/libraries/baas.io-sdk-android-v0.8.5.zip) 
     - 푸시 단말 등록 과정 개선
 
-##### v0.8.4(최신) [다운로드](http://baasio.github.com/baas.io-sdk-android/libraries/baas.io-sdk-android-v0.8.4.zip) 
+##### v0.8.4 [다운로드](http://baasio.github.com/baas.io-sdk-android/libraries/baas.io-sdk-android-v0.8.4.zip) 
     - Connection Timeout 및 Read Timeout을 설정할 수 있도록 setTimeout() 추가
     - sender id 변경시 단말 등록이 다시 진행되도록 수정
     - AggregateCounterSet, AggregateCounter 클래스 수정

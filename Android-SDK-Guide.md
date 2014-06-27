@@ -1,3 +1,6 @@
+### ※ 주의!!!!
+>- 이 가이드는 Deprecate 될 예정입니다. 최신 개발가이드는 [baas.io 사이트의 안드로이드 개발가이드](http://baas.io/develop_guide#android)에서 제공됩니다.
+
 [baas.io](https://baas.io)에서는 앱 개발자 분들이 많이 사용하시는 사용자 관리, 파일 업/다운로드, Push 메시지 송/수신, 고객센터 등의 기능을 손쉽게 사용할 수 있는 클라우드 기반 서비스를 제공합니다.
 
 본 가이드는 baas.io Android SDK의 구조와 사용방법, 그리고 SDK를 이용하여 baas.io의 서비스들을 이용하는 방법을 가이드 합니다.

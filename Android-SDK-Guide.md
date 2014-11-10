@@ -697,7 +697,7 @@ Collection의 Entity를 검색하기 위한 질의(Query)를 하거나, Group의
 
 또한, 다양한 검색을 지원하기 위해 직접 질의문(Raw query string)을 입력하여 요청할 수 있습니다. 
 
-질의문 작성에 대한 자세한 설명은 개발가이드의 [Query](https://baas.io/docs/ko/devguide/query.html)를 참고하시기 바랍니다.
+질의문 작성에 대한 자세한 설명은 개발가이드의 [Query](https://baas.io/develop_guide/#restapi/collection/getCollections)를 참고하시기 바랍니다.
 	
 	
 #### Collection의 Entity 질의(Query)하기

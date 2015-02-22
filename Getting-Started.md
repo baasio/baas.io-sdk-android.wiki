@@ -379,13 +379,13 @@ onCreate()에서 Baas.io().init()을 호출하여 baas.io 계정과 애플리케
 		...		
 	}
 
-#### 2. AndroidMenifest.xml 수정
+#### 2. AndroidManifest.xml 수정
 
-AndroidMenifest.xml파일은 앱이 실행되는데 꼭 필요한 정보를 담고있는 파일입니다. 
+AndroidManifest.xml파일은 앱이 실행되는데 꼭 필요한 정보를 담고있는 파일입니다. 
 
-자세한 내용은 [AndroidMenifest.xml](http://developer.android.com/guide/topics/manifest/manifest-intro.html)페이지를 참고하시기 바랍니다.
+자세한 내용은 [AndroidManifest.xml](http://developer.android.com/guide/topics/manifest/manifest-intro.html)페이지를 참고하시기 바랍니다.
 
-먼저, 생성된 BaasioApplication 클래스를 AndroidMenifest.xml의 <application> 태그에 등록합니다.
+먼저, 생성된 BaasioApplication 클래스를 AndroidManifest.xml의 <application> 태그에 등록합니다.
 
 그리고, 인터넷을 사용하기위해 퍼미션을 등록합니다. <b>아래 코드를 복사하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
 
@@ -691,7 +691,7 @@ GCMRedirectedBroadcastReceiver.java는 GCMIntentService가 메시지를 받을 �
 	}
 
 
-#### 6. AndroidMenifest.xml 수정
+#### 6. AndroidManifest.xml 수정
 
 Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정합니다. <b>아래 코드를 복사하여 사용하실 때에는 {package명}를 개발하시는 앱의 package명으로 수정하시기 바랍니다.</b>
 
@@ -769,7 +769,7 @@ Push를 이용하기 위해 관련 클래스를 등록하고 퍼미션을 설정
 >9. <b><CHECK!!></b>"/devices/\*" Update, Delete 체크됨 확인(v0.8.1 이전 버전은 "/pushes/devices/\*")
 >9. 데이터브라우저 > Role 선택 > default 선택 > Permission 탭 선택
 >10. <b><CHECK!!></b>설정된 Role이 "/device" Create와 "/devices/\*" Update, Delete를 포함하고 있는지 확인(v0.8.1 이전 버전은 "/pushes/devices", "/pushes/devices/\*")
->11. <b><CHECK!!></b>프로젝트의 AndroidMenifest.xml 파일을 열어 아래와 같이 package 명이 제대로 들어가 있는지 확인합니다.
+>11. <b><CHECK!!></b>프로젝트의 AndroidManifest.xml 파일을 열어 아래와 같이 package 명이 제대로 들어가 있는지 확인합니다.
 >
 		<permission
        		android:name="{package명}.permission.C2D_MESSAGE"
